@@ -1,0 +1,5396 @@
+<!doctype html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>서울원광초등학교 AI·에듀테크 활용 약속</title>
+  <meta name="description" content="서울원광초등학교 학생들을 위한 5대 핵심 가치 기반 AI·에듀테크 활용 약속 탐험 로드맵 및 인증서 발급 화면" />
+  <meta property="og:title" content="서울원광초등학교 AI·에듀테크 활용 약속" />
+  <meta property="og:description" content="서울원광초등학교 학생들을 위한 5대 핵심 가치 기반 AI·에듀테크 활용 약속 탐험 로드맵 및 인증서 발급 화면" />
+  <meta property="og:type" content="website" />
+
+  <script>
+    /* =========================================================================
+     *  [설정 영역] 학교명, 약속 이름, 가치별 내용과 그림 경로를 여기서 수정하세요.
+     *  ※ 앞으로 내용을 바꾸실 때는 이 설정 영역만 고치면 화면 전체에 반영됩니다.
+     * ========================================================================= */
+    const APP_CONFIG = {
+      schoolName: "서울원광초등학교",
+      pledgeTitle: "AI·에듀테크 활용 약속",
+      logoPath: "img/logo.png",
+      roadmapBgPath: "/assets/aistudio/Gemini_Generated_Image_l6banwl6banwl6ba_9faf866a.png",
+
+      // 가치마다 진행되는 기본 단계 순서입니다.
+      // 1) 상황 미션("quiz") → 2) 가치 이해·약속 다짐("pledge") → 3) 배지 획득
+      defaultStepFlow: ["quiz", "pledge"],
+
+      // 5대 핵심 가치 목록 (가치 순서대로 img/badge-1.png ~ img/badge-5.png 연결)
+      values: [
+        {
+          id: "agency",
+          order: 1,
+          name: "주도성",
+          badgePath: "img/badge-1.png",
+          color: "#8B5CF6",       // 배지·단계 포인트 색 (바이올렛)
+          tintBg: "#F3EEFF",
+          description: "AI·에듀테크는 돕는 도구일 뿐, 생각하고 결정하는 주인은 나예요.", // (근거: 5대 핵심 가치 · 주도성 · 15쪽)
+          promises: [
+            "디벗과 에듀테크를 쓰기 전에 먼저 내 스스로 생각하는 시간을 가질게요.", // (근거: 활용 전 · 주도성 · 40쪽)
+            "인터넷이나 에듀테크에서 찾은 내용이 맞는지 선생님께 여쭤보거나 책으로 다시 확인할게요.", // (근거: 활용 중 · 주도성 · 40쪽)
+            "디벗에서 찾은 정보를 그대로 베껴 쓰지 않고, 내 생각이나 느낀 점을 더해 정리할게요." // (근거: 활용 중 · 주도성 · 40쪽)
+          ],
+          steps: ["comic", "quiz", "pledge"],
+          comic: {
+            title: "지우의 디벗 공부 일기",
+            summaryTitle: "〔주도성〕이란 무엇일까요?",
+            summaryBody: "AI·에듀테크는 공부를 돕는 도구일 뿐, 생각하고 결정하는 주인은 나예요. 찾은 내용을 책이나 선생님께 다시 확인하고 내 생각을 더해 정리하는 힘이에요!",
+            panels: [
+              {
+                img: "img/comic-agency-1.png",
+                tag: "1컷 · 평소 상황",
+                speaker: "지우",
+                line: "우와, 디벗으로 찾으니까 숙제 자료가 금방 나오네!",
+                audio: "audio/comic-agency-1.wav"
+              },
+              {
+                img: "img/comic-agency-2.png",
+                tag: "2컷 · 약속을 어길 뻔함",
+                speaker: "지우",
+                line: "다시 찾아보기 귀찮은데, 그냥 이 글 그대로 베껴 쓸까…?",
+                audio: "audio/comic-agency-2.wav"
+              },
+              {
+                img: "img/comic-agency-3.png",
+                tag: "3컷 · 선생님의 도움과 깨달음",
+                speaker: "선생님",
+                line: "디벗에서 찾은 내용도 책으로 다시 확인하고, 네 생각을 더해 볼까?",
+                audio: "audio/comic-agency-3.wav"
+              },
+              {
+                img: "img/comic-agency-4.png",
+                tag: "4컷 · 약속을 지킨 모습",
+                speaker: "지우",
+                line: "사실 확인도 끝, 내 생각도 꾹! 생각하고 결정하는 주인은 바로 나야!",
+                audio: "audio/comic-agency-4.wav"
+              }
+            ]
+          },
+          quiz: {
+            type: "agency",
+            title: "검색 정보 검증 & 내 규칙 지키기",
+            situation: "디벗으로 인터넷 검색을 해 과학 조사를 정리하고 있어요. 그런데 믿기 애매한 설명이 나오고, 옆에는 재미있는 게임 아이콘도 떠 있어요!",
+            source: "근거: 활용 전·중·후 · 주도성 · 40~41쪽",
+            part1Label: "1단계 · 검색으로 찾은 글을 어떻게 다룰까요? (올바른 행동 2개 고르기)",
+            part1Options: [
+              { id: "check", text: "선생님께 여쭤보거나 책으로 맞는지 다시 확인해요.", correct: true },
+              { id: "copy", text: "검색한 글을 그대로 복사해서 내 숙제에 붙여넣어요.", correct: false, hint: "검색한 내용을 그대로 믿고 베껴 쓰면 안 돼요! 맞는지 확인하고 내 생각을 더해야 해요. (40쪽)" },
+              { id: "think", text: "베껴 쓰지 않고 내 생각이나 느낀 점을 더해 정리해요.", correct: true }
+            ],
+            part2Label: "2단계 · 공부 중 오락(게임) 유혹이 생겼을 때, 내 디벗 사용 규칙을 골라 주세요!",
+            part2Options: [
+              { id: "play", text: "공부하다 심심하니 오락으로 잠깐 놀아요.", correct: false, hint: "디벗을 쓸 때는 학습 목적과 오락 목적의 사용을 스스로 명확히 구분하고 자제해요! (41쪽)" },
+              { id: "rule", text: "학습과 오락을 명확히 구분하고 스스로 자제해요.", correct: true }
+            ]
+          }
+        },
+        {
+          id: "purposefulness",
+          order: 2,
+          name: "합목적성",
+          badgePath: "img/badge-2.png",
+          color: "#EC4899",       // 배지·단계 포인트 색 (마젠타 핑크)
+          tintBg: "#FDF2F8",
+          description: "배움과 성장에 꼭 도움이 될 때만 알맞게 기술을 써요.", // (근거: 5대 핵심 가치 · 합목적성 · 15쪽)
+          promises: [
+            "디벗과 AI·에듀테크는 수업을 위한 학습 도구이므로 수업 목적으로만 사용할게요.", // (근거: 활용 전 · 합목적성 · 40쪽)
+            "단순한 호기심이나 재미가 아니라 원래 해결하려던 학습 목표에 맞게 잘 활용할게요.", // (근거: 활용 중 · 합목적성 · 40쪽)
+            "AI·에듀테크를 학습 목적 없이 무분별하게 사용하지 않을게요." // (근거: 활용 후 · 합목적성 · 41쪽)
+          ],
+          steps: ["quiz", "pledge"],
+          quiz: {
+            type: "purposefulness",
+            title: "수업 목표 가방 챙기기",
+            situation: "'우리 동네 동물·장소 조사하기' 학습 목표를 해결하려고 디벗을 켰는데, 여러 가지 메뉴가 화면에 함께 떴어요!",
+            source: "근거: 활용 전·중·후 · 합목적성 · 40~41쪽",
+            instruction: "오늘의 수업 목표에 맞는 행동 2개만 골라 가방에 담아 주세요!",
+            items: [
+              { id: "goal1", text: "원래 학습 목표에 맞게 우리 동네 자료를 조사해요.", correct: true },
+              { id: "fun", text: "단순한 호기심·재미로 웃긴 사진 놀이를 계속해요.", correct: false, hint: "단순한 호기심이나 재미가 아니라, 원래 해결하려던 학습 목표에 맞게 활용해야 해요! (40쪽)" },
+              { id: "goal2", text: "수업 목적에 꼭 필요한 배움 활동에만 디벗을 써요.", correct: true },
+              { id: "random", text: "학습 목적 없이 이 앱 저 앱 무분별하게 눌러 봐요.", correct: false, hint: "학습 목적 없이 무분별하게 사용하지 않기로 약속했어요! (41쪽)" }
+            ]
+          }
+        },
+        {
+          id: "inclusivity",
+          order: 3,
+          name: "포용성",
+          badgePath: "img/badge-3.png",
+          color: "#10B981",       // 배지·단계 포인트 색 (에메랄드 그린)
+          tintBg: "#ECFDF5",
+          description: "특정 친구만 유리하지 않게 모두가 함께 참여하며 배워요.", // (근거: 5대 핵심 가치 · 포용성 · 15쪽)
+          promises: [
+            "선생님이나 친구와 함께 쓰며 서로 협력하는 자세로 참여할게요.", // (근거: 활용 전 · 포용성 · 40쪽)
+            "디벗과 AI·에듀테크를 사용하기 어려워하는 친구가 있을 때 함께 도와줄게요.", // (근거: 활용 중 · 포용성 · 40쪽)
+            "디벗과 AI·에듀테크를 쓸 때 온오프라인에서 친구와 다른 사람을 존중하는 말과 행동을 할게요." // (근거: 활용 중 · 포용성 · 40쪽)
+          ],
+          steps: ["quiz", "pledge"],
+          quiz: {
+            type: "inclusivity",
+            title: "모둠 하트 회복 미션",
+            situation: "모둠 활동 중 디벗 사용법을 몰라 멈춰 있는 친구가 보이고, 모둠 게시판에는 친구를 놀리는 말풍선이 올라왔어요!",
+            source: "근거: 활용 전·중 · 포용성 · 40쪽",
+            part1Label: "1단계 · 어려워하는 모둠 친구에게 어떤 행동을 할까요?",
+            part1Options: [
+              { id: "alone", text: "나는 다 했으니까 너 혼자 알아서 해 봐.", correct: false, hint: "사용하기 어려워하는 친구가 있을 때 함께 도와주고 협력해야 해요! (40쪽)" },
+              { id: "help", text: "여기를 누르면 돼! 내가 옆에서 함께 도와줄게.", correct: true }
+            ],
+            badBubble: "야, 왜 그것도 못 찾냐? 진짜 답답하네!",
+            part2Label: "2단계 · 위 말풍선을 친구를 존중하는 말로 고쳐 주세요!",
+            part2Options: [
+              { id: "rush", text: "빨리 안 하면 우리 모둠만 꼴찌하잖아!", correct: false, hint: "온오프라인에서 친구와 다른 사람을 존중하는 말과 행동을 해야 해요! (40쪽)" },
+              { id: "respect", text: "천천히 같이 찾아보자! 우리 함께 해 보자.", correct: true }
+            ]
+          }
+        },
+        {
+          id: "safety",
+          order: 4,
+          name: "안전성",
+          badgePath: "img/badge-4.png",
+          color: "#F59E0B",       // 배지·단계 포인트 색 (앰버 골드)
+          tintBg: "#FFFBEB",
+          description: "몸과 마음, 소중한 개인정보를 위험으로부터 빈틈없이 지켜요.", // (근거: 5대 핵심 가치 · 안전성 · 15쪽)
+          promises: [
+            "이름·주소·전화번호 같은 개인정보와 디벗 계정을 남에게 알리거나 AI에 입력하지 않을게요.", // (근거: 활용 전 · 안전성 · 40쪽)
+            "수업 시간에 디벗으로 게임·유튜브·SNS처럼 수업과 관련 없는 내용을 보지 않을게요.", // (근거: 활용 중 · 안전성 · 40쪽)
+            "불편하거나 이상한 내용을 보면 바로 선생님이나 부모님께 말씀드릴게요." // (근거: 활용 후 · 안전성 · 41쪽)
+          ],
+          steps: ["quiz", "pledge"],
+          quiz: {
+            type: "safety",
+            title: "안전 보안관 3단 방어",
+            situation: "디벗 화면에 위험한 상황 3가지가 한꺼번에 나타났어요! 각 상황에 알맞은 안전 도구를 눌러 모두 막아 주세요.",
+            source: "근거: 활용 전·중·후 · 안전성 · 40~41쪽",
+            threats: [
+              {
+                id: "t1",
+                tag: "개인정보 위험",
+                prompt: "화면 입력창에 내 이름·집 주소·전화번호와 디벗 계정을 적으라고 해요.",
+                options: [
+                  { id: "send", text: "그대로 적어서 보내기", correct: false, hint: "이름·주소·전화번호 같은 개인정보와 디벗 계정은 입력하거나 알리면 안 돼요! (40쪽)" },
+                  { id: "lock", text: "🔒 입력 금지! 가리기", correct: true }
+                ]
+              },
+              {
+                id: "t2",
+                tag: "수업 집중 방해",
+                prompt: "수업 시간에 디벗 한쪽에 게임·유튜브·SNS 창이 열렸어요.",
+                options: [
+                  { id: "watch", text: "잠깐만 몰래 구경하기", correct: false, hint: "수업 중에는 게임·유튜브·SNS처럼 수업과 무관한 내용을 보지 않기로 약속했어요! (40쪽)" },
+                  { id: "close", text: "❌ 수업 무관 창 닫기", correct: true }
+                ]
+              },
+              {
+                id: "t3",
+                tag: "불편한 화면",
+                prompt: "자료를 찾다가 기분 나쁘고 이상한 내용을 보게 되었어요.",
+                options: [
+                  { id: "hide", text: "혼자 꾹 참고 넘어가기", correct: false, hint: "불편하거나 이상한 내용을 보면 바로 선생님이나 부모님께 말씀드려야 해요! (41쪽)" },
+                  { id: "bell", text: "🔔 선생님·부모님께 알리기", correct: true }
+                ]
+              }
+            ]
+          }
+        },
+        {
+          id: "transparency",
+          order: 5,
+          name: "투명성",
+          badgePath: "img/badge-5.png",
+          color: "#0EA5E9",       // 배지·단계 포인트 색 (스카이 블루)
+          tintBg: "#F0F9FF",
+          description: "도움받은 출처와 과정, 내 생각을 분명히 밝혀 믿음을 지켜요.", // (근거: 5대 핵심 가치 · 투명성 · 15쪽)
+          promises: [
+            "수업 전에 선생님께 디벗과 에듀테크 활용 허용 범위를 안내받고 지킬게요.", // (근거: 활용 전 · 투명성 · 40쪽)
+            "내 결과물에서 에듀테크나 자료의 도움을 받은 부분(출처)을 정직하게 밝히고 표시할게요.", // (근거: 활용 중 · 투명성 · 40쪽)
+            "도움을 받은 부분(출처)과 내가 스스로 생각한 부분을 구분해서 밝힐게요." // (근거: 활용 후 · 투명성 · 41쪽)
+          ],
+          steps: ["quiz", "pledge"],
+          quiz: {
+            type: "transparency",
+            title: "허용 범위 확인 & 출처·내 생각 구분",
+            situation: "디벗으로 백과사전·에듀테크 자료를 참고해 보고서 두 문단을 완성했어요! 선생님께 제출하기 전 꼭 점검할 일이 남았어요.",
+            source: "근거: 활용 전·중·후 · 투명성 · 40~41쪽",
+            part1Label: "1단계 · 먼저 오늘 수업의 디벗·에듀테크 허용 범위를 확인해요!",
+            part1Options: [
+              { id: "ignore", text: "선생님 안내 없이 내 마음대로 다 쓰기", correct: false, hint: "수업 전에 선생님께 디벗·에듀테크 활용 허용 범위를 안내받고 지켜야 해요! (40쪽)" },
+              { id: "scope", text: "선생님께 안내받은 활용 허용 범위 확인하고 지키기", correct: true }
+            ],
+            part2Label: "2단계 · 보고서 문단마다 알맞은 스티커를 골라 출처와 내 생각을 구분해 주세요!",
+            paragraphs: [
+              {
+                id: "p1",
+                text: "어린이 백과사전에서 찾아 참고한 '개미 더듬이의 역할' 설명",
+                options: [
+                  { id: "source", label: "📌 자료·에듀테크 출처", correct: true },
+                  { id: "mine", label: "✏️ 내가 스스로 생각한 글", correct: false, hint: "도움을 받은 부분(출처)을 숨기지 않고 정직하게 밝히고 표시해야 해요! (40쪽)" }
+                ]
+              },
+              {
+                id: "p2",
+                text: "개미를 직접 관찰하며 내가 스스로 떠올린 느낌과 다짐",
+                options: [
+                  { id: "source", label: "📌 자료·에듀테크 출처", correct: false, hint: "도움받은 부분(출처)과 내가 스스로 생각한 부분을 정확히 구분해서 밝혀요! (41쪽)" },
+                  { id: "mine", label: "✏️ 내가 스스로 생각한 글", correct: true }
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    };
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Jua&family=Noto+Sans+KR:wght@400;500;700;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --ink: #2A2246;
+      --ink-soft: #534A75;
+      --sky-top: #82C4F8;
+      --sky-mid: #ACA4F4;
+      --sky-bot: #E6B5EC;
+      --card-bg: #FCF9FF;
+      --card-border: #2A2246;
+      --road: #322B52;
+      --grass: #4ADE80;
+      --grass-dark: #22C55E;
+      --earth: #A16244;
+      --gold: #FBBF24;
+      --gold-light: #FEF08A;
+      --pink: #EC4899;
+      --violet: #8B5CF6;
+      --gray-circle: #D1D5DB;
+      --gray-border: #9CA3AF;
+      --gray-text: #4B5563;
+      --font-display: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      --font-pixel: "Jua", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+      --font-body: "Noto Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html, body {
+      min-height: 100%;
+      font-family: var(--font-body);
+      color: var(--ink);
+      background: linear-gradient(180deg, var(--sky-top) 0%, var(--sky-mid) 48%, var(--sky-bot) 100%);
+      background-attachment: fixed;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button, input {
+      font-family: inherit;
+    }
+
+    button:focus-visible,
+    input:focus-visible,
+    canvas:focus-visible {
+      outline: 3px solid #FDE047;
+      outline-offset: 2px;
+    }
+
+    /* 배경 파스텔 하늘·별 레이어 */
+    .sky-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      overflow: hidden;
+    }
+
+    .sky-stars {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0.9;
+    }
+
+    /* 앱 전체 컨테이너 */
+    .app-shell {
+      position: relative;
+      z-index: 1;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 상단 배지 바 (2D 픽셀 HUD 스타일) */
+    .top-bar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: #FAF5FF;
+      border-bottom: 4px solid var(--ink);
+      box-shadow:
+        inset 0 3px 0 #FFFFFF,
+        inset 0 -3px 0 #DDD6FE,
+        0 4px 0 rgba(42, 34, 70, 0.24);
+      padding: 8px 16px;
+    }
+
+    .top-bar-inner {
+      max-width: 1080px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .top-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 0;
+    }
+
+    .top-logo-wrap {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+
+    .top-brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.25;
+      min-width: 0;
+    }
+
+    .top-school {
+      font-size: 11px;
+      font-weight: 800;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-title {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .top-badges-group {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .top-badges-strip {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .top-badge-slot {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 3px;
+      background: #FFFFFF;
+      border: 2.5px solid var(--ink);
+      border-radius: 0;
+      box-shadow:
+        inset 2px 2px 0 #FFFFFF,
+        inset -2px -2px 0 #E5DEFA,
+        2px 2px 0 var(--ink);
+      cursor: pointer;
+      padding: 4px 6px;
+      transition: transform 0.1s steps(2), box-shadow 0.1s steps(2), background-color 0.15s ease;
+    }
+
+    .top-badge-slot:hover {
+      transform: translate(-1px, -1px);
+      box-shadow:
+        inset 2px 2px 0 #FFFFFF,
+        inset -2px -2px 0 #DDD6FE,
+        3px 3px 0 var(--ink);
+    }
+
+    .top-badge-slot:active {
+      transform: translate(2px, 2px);
+      box-shadow: 0 0 0 var(--ink);
+    }
+
+    .top-badge-slot.is-earned-slot {
+      background: #FEF9C3;
+      box-shadow:
+        inset 2px 2px 0 #FFFFFF,
+        inset -2px -2px 0 #FDE047,
+        2px 2px 0 var(--ink);
+    }
+
+    .top-badge-circle {
+      width: 32px;
+      height: 32px;
+    }
+
+    .top-badge-name {
+      font-family: var(--font-display);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .top-badge-count {
+      font-family: var(--font-pixel);
+      font-size: 14px;
+      font-weight: 700;
+      color: #FDE047;
+      background: var(--ink);
+      border: 2.5px solid var(--ink);
+      box-shadow:
+        inset 2px 2px 0 rgba(255, 255, 255, 0.2),
+        2px 2px 0 rgba(42, 34, 70, 0.35);
+      padding: 6px 10px;
+      white-space: nowrap;
+      font-variant-numeric: tabular-nums;
+    }
+
+    /* 공통 배지 & 교표 원형 비주얼 */
+    .emblem-circle {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+      position: relative;
+      user-select: none;
+    }
+
+    .emblem-circle img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      image-rendering: pixelated;
+      transition: filter 0.35s ease, transform 0.35s ease, opacity 0.35s ease;
+    }
+
+    .emblem-circle.is-locked img {
+      filter: grayscale(100%) contrast(0.92) brightness(1.02);
+      opacity: 0.65;
+    }
+
+    .emblem-circle.is-earned img {
+      filter: none;
+      opacity: 1;
+    }
+
+    /* 그림 파일 없을 때 회색 원 안에 가치 이름 / 교표 fallback */
+    .fallback-circle {
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 4px;
+      font-weight: 800;
+      line-height: 1.15;
+      word-break: keep-all;
+      transition: all 0.35s ease;
+    }
+
+    .fallback-circle.is-locked {
+      background: var(--gray-circle);
+      border: 2px solid var(--gray-border);
+      color: var(--gray-text);
+    }
+
+    .fallback-circle.is-earned {
+      background: var(--badge-tint, #FEF3C7);
+      border: 3px solid var(--badge-color, var(--ink));
+      color: var(--ink);
+      box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.8);
+    }
+
+    .fallback-circle.is-logo {
+      background: #E5E7EB;
+      border: 2px solid #9CA3AF;
+      color: #4B5563;
+    }
+
+    /* 메인 무대 */
+    .stage {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px 16px 40px;
+      width: 100%;
+      max-width: 1080px;
+      margin: 0 auto;
+    }
+
+    /* 2D 16비트 픽셀 게임 버튼 (각진 테두리 + 안쪽 하이라이트 베벨 + 하드 픽셀 그림자) */
+    .btn-game {
+      position: relative;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      min-height: 48px;
+      padding: 12px 22px;
+      border-radius: 0;
+      border: 3px solid var(--ink);
+      box-shadow:
+        inset 3px 3px 0 rgba(255, 255, 255, 0.45),
+        inset -3px -3px 0 rgba(42, 34, 70, 0.25),
+        4px 4px 0 var(--ink);
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.02em;
+      cursor: pointer;
+      white-space: nowrap;
+      flex-shrink: 0;
+      transition: transform 0.08s steps(2), box-shadow 0.08s steps(2), filter 0.12s ease;
+    }
+
+    .btn-game:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow:
+        inset 3px 3px 0 rgba(255, 255, 255, 0.58),
+        inset -3px -3px 0 rgba(42, 34, 70, 0.25),
+        5px 5px 0 var(--ink);
+    }
+
+    .btn-game:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow:
+        inset 2px 2px 0 rgba(42, 34, 70, 0.25),
+        1px 1px 0 var(--ink);
+    }
+
+    .btn-game:disabled {
+      opacity: 0.48;
+      cursor: not-allowed;
+      box-shadow: 2px 2px 0 rgba(42, 34, 70, 0.45);
+    }
+
+    .btn-primary {
+      background: #8B5CF6;
+      color: #FFFFFF;
+      text-shadow: 2px 2px 0 rgba(42, 34, 70, 0.55);
+    }
+
+    .btn-gold {
+      background: #FBBF24;
+      color: var(--ink);
+      box-shadow:
+        inset 3px 3px 0 #FEF08A,
+        inset -3px -3px 0 #D97706,
+        4px 4px 0 var(--ink);
+    }
+
+    .btn-gold:hover:not(:disabled) {
+      box-shadow:
+        inset 3px 3px 0 #FEF08A,
+        inset -3px -3px 0 #D97706,
+        5px 5px 0 var(--ink);
+    }
+
+    .btn-pink {
+      background: #EC4899;
+      color: #FFFFFF;
+      text-shadow: 2px 2px 0 rgba(42, 34, 70, 0.55);
+    }
+
+    .btn-secondary {
+      background: #FFFFFF;
+      color: var(--ink);
+      box-shadow:
+        inset 3px 3px 0 #FFFFFF,
+        inset -3px -3px 0 #DDD6FE,
+        4px 4px 0 var(--ink);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: #FAF5FF;
+      box-shadow:
+        inset 3px 3px 0 #FFFFFF,
+        inset -3px -3px 0 #DDD6FE,
+        5px 5px 0 var(--ink);
+    }
+
+    .btn-sm {
+      min-height: 40px;
+      padding: 8px 14px;
+      font-size: 13px;
+      border-radius: 0;
+      box-shadow:
+        inset 2px 2px 0 rgba(255, 255, 255, 0.55),
+        inset -2px -2px 0 rgba(42, 34, 70, 0.18),
+        3px 3px 0 var(--ink);
+    }
+
+    /* 공통 2D 픽셀 RPG 창 카드 */
+    .game-card {
+      width: 100%;
+      background: var(--card-bg);
+      border: 4px solid var(--ink);
+      border-radius: 0;
+      box-shadow:
+        inset 4px 4px 0 #FFFFFF,
+        inset -4px -4px 0 #E5DEFA,
+        6px 6px 0 var(--ink);
+      padding: 28px;
+      position: relative;
+    }
+
+    .game-card::before,
+    .game-card::after {
+      content: "";
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: var(--gold);
+      border: 2px solid var(--ink);
+      pointer-events: none;
+    }
+
+    .game-card::before {
+      top: 8px;
+      left: 8px;
+    }
+
+    .game-card::after {
+      top: 8px;
+      right: 8px;
+    }
+
+    /* ================= 화면 1: 시작 화면 ================= */
+    .start-card {
+      max-width: 720px;
+      text-align: center;
+      padding: 36px 28px 34px;
+      background: #FCF9FF;
+    }
+
+    .start-school-row {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .start-logo-box {
+      width: 82px;
+      height: 82px;
+      border: 3px solid var(--ink);
+      border-radius: 999px;
+      box-shadow: 4px 4px 0 var(--ink);
+      background: #FFFFFF;
+      padding: 3px;
+    }
+
+    .start-school-name {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      background: #F3EEFF;
+      border: 2px solid var(--ink);
+      padding: 3px 12px;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .start-main-title {
+      font-family: var(--font-display);
+      font-size: clamp(26px, 4.4vw, 40px);
+      line-height: 1.25;
+      color: #FFFFFF;
+      -webkit-text-stroke: 6px var(--ink);
+      paint-order: stroke fill;
+      text-shadow: 4px 4px 0 var(--ink);
+      margin-bottom: 10px;
+      text-wrap: balance;
+    }
+
+    .start-subtitle {
+      font-size: 15px;
+      color: var(--ink-soft);
+      font-weight: 600;
+      margin-bottom: 24px;
+    }
+
+    .start-badges-panel {
+      background: #FFFFFF;
+      border: 3px solid var(--ink);
+      border-radius: 0;
+      box-shadow:
+        inset 3px 3px 0 #FFFFFF,
+        inset -3px -3px 0 #E5DEFA,
+        4px 4px 0 rgba(42, 34, 70, 0.18);
+      padding: 18px 16px;
+      margin-bottom: 26px;
+    }
+
+    .start-badges-label {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      margin-bottom: 14px;
+    }
+
+    .start-badges-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 10px;
+      align-items: start;
+    }
+
+    .start-badge-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .start-badge-circle {
+      width: 66px;
+      height: 66px;
+      border-radius: 999px;
+    }
+
+    .start-badge-title {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .btn-start-hero {
+      font-family: var(--font-pixel);
+      min-width: 228px;
+      min-height: 58px;
+      font-size: 22px;
+      letter-spacing: 0.08em;
+      padding: 14px 36px;
+      border-radius: 0;
+      background: #A855F7;
+      color: #FFFFFF;
+      text-shadow: 3px 3px 0 var(--ink);
+      box-shadow:
+        inset 4px 4px 0 #E879F9,
+        inset -4px -4px 0 #7E22CE,
+        5px 5px 0 var(--ink);
+    }
+
+    .btn-start-hero:hover:not(:disabled) {
+      box-shadow:
+        inset 4px 4px 0 #F0ABFC,
+        inset -4px -4px 0 #7E22CE,
+        6px 6px 0 var(--ink);
+    }
+
+    /* ================= 화면 2: 게임 로드맵 (탐험 지도) ================= */
+    .roadmap-header {
+      text-align: center;
+      margin-bottom: 14px;
+    }
+
+    .roadmap-heading {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 3.6vw, 34px);
+      color: #FFFFFF;
+      -webkit-text-stroke: 5px var(--ink);
+      paint-order: stroke fill;
+      text-shadow: 4px 4px 0 var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .roadmap-sub {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      background: #FFFFFF;
+      display: inline-block;
+      padding: 6px 16px;
+      border-radius: 0;
+      border: 3px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+    }
+
+    .roadmap-board {
+      position: relative;
+      width: 100%;
+      max-width: 920px;
+      aspect-ratio: 4 / 3;
+      margin: 0 auto;
+      border-radius: 0;
+      border: 4px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+      background: linear-gradient(180deg, rgba(130, 196, 248, 0.72) 0%, rgba(172, 164, 244, 0.75) 52%, rgba(230, 181, 236, 0.78) 100%);
+      overflow: hidden;
+      padding: 0;
+    }
+
+    /* 로드맵 배경 일러스트 */
+    .roadmap-bg-img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      image-rendering: pixelated;
+      pointer-events: none;
+      z-index: 0;
+      display: block;
+    }
+
+    /* 데스크톱/태블릿 지그재그 노드 배치 (4:3 일러스트 도로 좌표 맞춤) */
+    .roadmap-nodes {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      height: 100%;
+    }
+
+    .map-node-wrap {
+      position: absolute;
+      transform: translate(-50%, -50%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* 일러스트 도로 곡선과 정상 구름 단상 좌표 */
+    .node-goal  { left: 69%; top: 15%; }
+    .node-v5    { left: 31%; top: 30%; }
+    .node-v4    { left: 69%; top: 44%; }
+    .node-v3    { left: 31%; top: 56%; }
+    .node-v2    { left: 69%; top: 67%; }
+    .node-v1    { left: 42%; top: 75%; }
+
+    .start-island-badge {
+      position: absolute;
+      left: 16%;
+      top: 85%;
+      transform: translate(-50%, -50%);
+      z-index: 2;
+      background: #9333EA;
+      color: #FFFFFF;
+      border: 3px solid var(--ink);
+      box-shadow:
+        inset 3px 3px 0 #D8B4FE,
+        inset -3px -3px 0 #6B21A8,
+        4px 4px 0 var(--ink);
+      border-radius: 0;
+      padding: 6px 14px;
+      font-family: var(--font-pixel);
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      pointer-events: none;
+      white-space: nowrap;
+    }
+
+    .map-pin {
+      width: 24px;
+      height: 28px;
+      margin-bottom: -4px;
+      z-index: 3;
+      filter: drop-shadow(2px 2px 0 rgba(42, 34, 70, 0.4));
+      transition: transform 0.12s steps(2);
+    }
+
+    .map-card-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 186px;
+      max-width: 218px;
+      padding: 9px 13px 9px 10px;
+      background: #FFFFFF;
+      border: 3px solid var(--ink);
+      border-radius: 0;
+      box-shadow:
+        inset 3px 3px 0 #FFFFFF,
+        inset -3px -3px 0 #E5DEFA,
+        4px 4px 0 var(--ink);
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.1s steps(2), box-shadow 0.1s steps(2), background-color 0.15s ease;
+    }
+
+    .map-card-btn:hover:not(:disabled) {
+      transform: translate(-2px, -2px);
+      box-shadow:
+        inset 3px 3px 0 #FFFFFF,
+        inset -3px -3px 0 #DDD6FE,
+        6px 6px 0 var(--ink);
+    }
+
+    .map-card-btn:hover:not(:disabled) ~ .map-pin,
+    .map-node-wrap:hover .map-pin {
+      transform: translateY(-3px);
+    }
+
+    .map-card-btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .map-card-btn.is-earned {
+      background: #F5F3FF;
+      box-shadow:
+        inset 3px 3px 0 #FFFFFF,
+        inset -3px -3px 0 #C4B5FD,
+        4px 4px 0 var(--ink);
+    }
+
+    .map-card-badge {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .map-card-info {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+      min-width: 0;
+    }
+
+    .map-card-step {
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+
+    .map-card-name {
+      font-family: var(--font-display);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.2;
+      white-space: nowrap;
+    }
+
+    .map-card-status {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      white-space: nowrap;
+    }
+
+    .map-card-btn.is-earned .map-card-status {
+      color: #059669;
+    }
+
+    /* 최종 트로피(인증서) 노드 */
+    .goal-card-btn {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      min-width: 214px;
+      padding: 10px 14px;
+      border: 3px solid var(--ink);
+      border-radius: 0;
+      box-shadow:
+        inset 3px 3px 0 rgba(255, 255, 255, 0.6),
+        inset -3px -3px 0 rgba(42, 34, 70, 0.2),
+        4px 4px 0 var(--ink);
+      cursor: pointer;
+      text-align: left;
+      transition: transform 0.1s steps(2), box-shadow 0.1s steps(2);
+    }
+
+    .goal-card-btn.is-locked {
+      background: #E5E7EB;
+      color: #4B5563;
+      cursor: not-allowed;
+    }
+
+    .goal-card-btn.is-unlocked {
+      background: #FBBF24;
+      color: var(--ink);
+      box-shadow:
+        inset 3px 3px 0 #FEF08A,
+        inset -3px -3px 0 #D97706,
+        4px 4px 0 var(--ink);
+      animation: gentleFloat 1.8s steps(2) infinite;
+    }
+
+    .goal-card-btn.is-unlocked:hover {
+      transform: translate(-2px, -2px);
+      box-shadow:
+        inset 3px 3px 0 #FEF08A,
+        inset -3px -3px 0 #D97706,
+        6px 6px 0 var(--ink);
+    }
+
+    .goal-trophy-icon {
+      width: 42px;
+      height: 42px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 0;
+      background: #FFFFFF;
+      border: 2.5px solid var(--ink);
+      box-shadow: inset 2px 2px 0 #FFFFFF, inset -2px -2px 0 #E5E7EB;
+    }
+
+    @keyframes gentleFloat {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-4px); }
+    }
+
+    /* ================= 화면 3: 가치 설명 + 약속 통합 화면 ================= */
+    .flow-card {
+      max-width: 740px;
+      padding: 24px 26px 26px;
+    }
+
+    .flow-top-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .step-trail {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      background: #FFFFFF;
+      border: 2px solid var(--ink);
+      padding: 5px 10px;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .step-trail-item.is-active {
+      color: var(--ink);
+      font-weight: 900;
+      text-decoration: underline;
+      text-decoration-thickness: 3px;
+      text-underline-offset: 4px;
+      text-decoration-color: var(--active-color, var(--violet));
+    }
+
+    .step-trail-item.is-done {
+      color: #059669;
+    }
+
+    /* 2D 픽셀 RPG 퀘스트 창형 가치 설명 배너 */
+    .value-mission-banner {
+      position: relative;
+      background: var(--val-tint, #F3EEFF);
+      border: 3px solid var(--ink);
+      border-radius: 0;
+      box-shadow:
+        inset 3px 3px 0 #FFFFFF,
+        inset -3px -3px 0 rgba(42, 34, 70, 0.16),
+        4px 4px 0 var(--ink);
+      padding: 20px 20px 18px;
+      margin-bottom: 20px;
+      overflow: hidden;
+    }
+
+    .mission-sparkle {
+      position: absolute;
+      pointer-events: none;
+      opacity: 0.85;
+    }
+
+    .mission-sparkle-tr {
+      top: 10px;
+      right: 12px;
+    }
+
+    .mission-sparkle-bl {
+      bottom: 14px;
+      left: 12px;
+    }
+
+    .mission-top {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .value-hero-badge {
+      width: 76px;
+      height: 76px;
+      flex-shrink: 0;
+    }
+
+    .value-hero-meta {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .value-hero-kicker {
+      font-family: var(--font-display);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      margin-bottom: 4px;
+    }
+
+    .value-hero-title-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .value-hero-title {
+      font-family: var(--font-display);
+      font-size: 28px;
+      color: var(--ink);
+      line-height: 1.15;
+    }
+
+    .mission-gauge-text {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: #FFFFFF;
+      background: var(--val-color, var(--violet));
+      border: 2px solid var(--ink);
+      padding: 3px 9px;
+      box-shadow: 2px 2px 0 var(--ink);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .mission-desc-plaque {
+      position: relative;
+      background: #FFFFFF;
+      border: 3px solid var(--ink);
+      border-radius: 0;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow:
+        inset 3px 3px 0 #FFFFFF,
+        inset -3px -3px 0 #E5DEFA,
+        3px 3px 0 rgba(42, 34, 70, 0.2);
+    }
+
+    .mission-desc-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 0;
+      background: var(--val-tint, #F3EEFF);
+      border: 2.5px solid var(--ink);
+      box-shadow: inset 2px 2px 0 #FFFFFF, 2px 2px 0 var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      color: var(--val-color, var(--violet));
+    }
+
+    .mission-desc-text {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.55;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+
+    .mission-progress-track {
+      position: relative;
+      margin-top: 14px;
+      height: 16px;
+      border-radius: 0;
+      background: #FFFFFF;
+      border: 3px solid var(--ink);
+      box-shadow: inset 2px 2px 0 rgba(42, 34, 70, 0.14);
+      overflow: hidden;
+    }
+
+    .mission-progress-track::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: repeating-linear-gradient(
+        90deg,
+        transparent 0 calc(33.333% - 2px),
+        rgba(42, 34, 70, 0.28) calc(33.333% - 2px) 33.333%
+      );
+      pointer-events: none;
+    }
+
+    .mission-progress-fill {
+      height: 100%;
+      width: var(--gauge-pct, 0%);
+      background: var(--val-color, var(--violet));
+      box-shadow: inset 0 4px 0 rgba(255, 255, 255, 0.42);
+      transition: width 0.45s steps(12);
+    }
+
+    .description-box {
+      background: #FFFFFF;
+      border: 3px solid var(--ink);
+      border-radius: 0;
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 24px;
+      font-size: 18px;
+      line-height: 1.75;
+      color: var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      margin-bottom: 22px;
+      word-break: keep-all;
+    }
+
+    .flow-actions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* ================= 게이지 차오르는 배지 비주얼 ================= */
+    .gauge-badge-wrap {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .gauge-badge-base,
+    .gauge-badge-fill {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border-radius: 999px;
+    }
+
+    .gauge-badge-fill {
+      clip-path: inset(calc(100% - var(--gauge-pct, 0%)) 0 0 0);
+      transition: clip-path 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .gauge-badge-wrap.is-animating .gauge-badge-fill {
+      clip-path: inset(100% 0 0 0);
+      animation: gaugeRise 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    .gauge-wave-line {
+      position: absolute;
+      left: 6%;
+      right: 6%;
+      bottom: 0%;
+      height: 5px;
+      border-radius: 999px;
+      background: linear-gradient(90deg, transparent, #FEF08A, #FFFFFF, #FEF08A, transparent);
+      box-shadow: 0 0 10px rgba(253, 224, 71, 0.9);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .gauge-badge-wrap.is-animating .gauge-wave-line {
+      animation: waveRise 0.95s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    @keyframes gaugeRise {
+      0% { clip-path: inset(100% 0 0 0); }
+      100% { clip-path: inset(0% 0 0 0); }
+    }
+
+    @keyframes waveRise {
+      0%   { bottom: 0%; opacity: 0.95; }
+      85%  { bottom: 92%; opacity: 0.95; }
+      100% { bottom: 100%; opacity: 0; }
+    }
+
+    /* ================= 약속 카드 체크 (2D 픽셀 퀘스트 목록) ================= */
+    .pledge-guide {
+      font-size: 14px;
+      font-weight: 700;
+      color: var(--ink-soft);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .pledge-list {
+      display: flex;
+      flex-direction: column;
+      gap: 11px;
+      margin-bottom: 20px;
+    }
+
+    .pledge-card-btn {
+      width: 100%;
+      min-height: 64px;
+      padding: 13px 16px;
+      background: #FFFFFF;
+      border: 3px solid var(--ink);
+      border-radius: 0;
+      box-shadow:
+        inset 3px 3px 0 #FFFFFF,
+        inset -3px -3px 0 #E5DEFA,
+        4px 4px 0 var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.08s steps(2), box-shadow 0.08s steps(2), background-color 0.15s ease;
+    }
+
+    .pledge-card-btn:hover {
+      transform: translate(-1px, -1px);
+      box-shadow:
+        inset 3px 3px 0 #FFFFFF,
+        inset -3px -3px 0 #DDD6FE,
+        5px 5px 0 var(--ink);
+    }
+
+    .pledge-card-btn:active {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .pledge-card-btn.is-checked {
+      background: var(--checked-tint, #F3EEFF);
+      box-shadow:
+        inset 3px 3px 0 #FFFFFF,
+        inset -3px -3px 0 rgba(42, 34, 70, 0.14),
+        4px 4px 0 var(--ink);
+    }
+
+    .pledge-card-left {
+      display: flex;
+      align-items: center;
+      gap: 13px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .pledge-num {
+      width: 34px;
+      height: 34px;
+      border-radius: 0;
+      border: 2.5px solid var(--ink);
+      background: #F3F4F6;
+      box-shadow: inset 2px 2px 0 #FFFFFF, inset -2px -2px 0 #D1D5DB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-pixel);
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--ink);
+      flex-shrink: 0;
+    }
+
+    .pledge-card-btn.is-checked .pledge-num {
+      background: var(--checked-color, var(--violet));
+      box-shadow: inset 2px 2px 0 rgba(255, 255, 255, 0.45), inset -2px -2px 0 rgba(0, 0, 0, 0.25);
+      color: #FFFFFF;
+    }
+
+    .pledge-text {
+      font-size: 16px;
+      font-weight: 600;
+      line-height: 1.5;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+
+    /* 픽셀 다짐 도장 */
+    .pledge-stamp {
+      width: 82px;
+      height: 36px;
+      border-radius: 0;
+      border: 2px dashed #9CA3AF;
+      background: #F9FAFB;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 11px;
+      font-weight: 700;
+      color: #6B7280;
+      flex-shrink: 0;
+      transition: transform 0.12s steps(3), background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+    }
+
+    .pledge-card-btn.is-checked .pledge-stamp {
+      border: 2.5px solid #BE185D;
+      background: #FCE7F3;
+      color: #BE185D;
+      box-shadow: inset 2px 2px 0 #FFFFFF, 2px 2px 0 #9D174D;
+      font-family: var(--font-display);
+      font-size: 14px;
+      transform: rotate(-4deg) scale(1.04);
+    }
+
+    /* ================= 화면 5: 배지 획득 축하 (게이지 차오르기 + 통통 튀기) ================= */
+    .reward-card {
+      max-width: 620px;
+      text-align: center;
+      padding: 36px 28px;
+      overflow: hidden;
+    }
+
+    .reward-stage {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      margin: 14px 0 24px;
+    }
+
+    .reward-glow {
+      position: absolute;
+      width: 220px;
+      height: 220px;
+      border-radius: 999px;
+      background: radial-gradient(circle, rgba(253, 224, 71, 0.78) 0%, rgba(253, 224, 71, 0) 70%);
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      pointer-events: none;
+      opacity: 0;
+      animation: pulseGlow 1.8s ease-in-out 0.85s infinite;
+    }
+
+    @keyframes pulseGlow {
+      0%, 100% { transform: translate(-50%, -50%) scale(0.95); opacity: 0.72; }
+      50% { transform: translate(-50%, -50%) scale(1.1); opacity: 1; }
+    }
+
+    .reward-badge-box {
+      width: 154px;
+      height: 154px;
+      position: relative;
+      z-index: 2;
+      animation: badgeBounce 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) 0.9s both;
+    }
+
+    @keyframes badgeBounce {
+      0%   { transform: translateY(0) scale(1, 1); }
+      20%  { transform: translateY(-22px) scale(0.94, 1.08); }
+      42%  { transform: translateY(5px) scale(1.12, 0.88); }
+      64%  { transform: translateY(-11px) scale(0.97, 1.04); }
+      82%  { transform: translateY(2px) scale(1.04, 0.97); }
+      100% { transform: translateY(0) scale(1, 1); }
+    }
+
+    .reward-title {
+      font-family: var(--font-display);
+      font-size: 30px;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .reward-desc {
+      font-size: 16px;
+      color: var(--ink-soft);
+      font-weight: 500;
+      margin-bottom: 26px;
+    }
+
+    .confetti-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 60;
+      overflow: hidden;
+    }
+
+    .confetti-piece {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      border-radius: 0;
+      opacity: 0;
+      animation: confettiDrop var(--dur, 2.2s) cubic-bezier(0.2, 0.8, 0.4, 1) forwards;
+    }
+
+    @keyframes confettiDrop {
+      0% {
+        opacity: 1;
+        transform: translate3d(0, -20px, 0) rotate(0deg);
+      }
+      100% {
+        opacity: 0;
+        transform: translate3d(var(--dx, 40px), 100vh, 0) rotate(var(--rot, 540deg));
+      }
+    }
+
+    /* ================= 화면 6: 이름 입력 & 서명 ================= */
+    .form-card {
+      max-width: 680px;
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .field-label {
+      font-family: var(--font-display);
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .field-input {
+      width: 100%;
+      height: 48px;
+      padding: 0 14px;
+      border: 3px solid var(--ink);
+      border-radius: 0;
+      box-shadow: inset 3px 3px 0 rgba(42, 34, 70, 0.1), 3px 3px 0 rgba(42, 34, 70, 0.18);
+      background: #FFFFFF;
+      font-size: 16px;
+      font-weight: 600;
+      color: var(--ink);
+    }
+
+    .signature-wrap {
+      margin: 18px 0 16px;
+    }
+
+    .signature-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .signature-pad-box {
+      position: relative;
+      background: #FFFFFF;
+      border: 3px solid var(--ink);
+      border-radius: 0;
+      box-shadow: inset 3px 3px 0 rgba(42, 34, 70, 0.1), 4px 4px 0 rgba(42, 34, 70, 0.18);
+      overflow: hidden;
+      height: 170px;
+      touch-action: none;
+    }
+
+    .signature-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+      cursor: crosshair;
+      touch-action: none;
+    }
+
+    .signature-hint {
+      position: absolute;
+      inset: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 15px;
+      font-weight: 600;
+      color: #9CA3AF;
+      pointer-events: none;
+    }
+
+    .form-error {
+      background: #FEF2F2;
+      border: 3px solid #DC2626;
+      color: #B91C1C;
+      border-radius: 0;
+      box-shadow: 3px 3px 0 #991B1B;
+      padding: 10px 14px;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 14px;
+    }
+
+    /* ================= 화면 3: 시각적 상황 미션 (2D 픽셀 게임 컴포넌트 + 선명한 큰 글씨) ================= */
+    .quiz-situation-box {
+      background: #FFFFFF;
+      border: 3px solid var(--ink);
+      box-shadow: inset 3px 3px 0 #FFFFFF, inset -3px -3px 0 #E5DEFA, 3px 3px 0 rgba(42, 34, 70, 0.22);
+      padding: 16px 18px;
+      margin-bottom: 14px;
+    }
+
+    .quiz-situation-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 8px;
+    }
+
+    .quiz-situation-tag {
+      font-family: var(--font-display);
+      font-size: 15px;
+      color: #FFFFFF;
+      background: var(--val-color, var(--violet));
+      border: 2.5px solid var(--ink);
+      padding: 3px 11px;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .quiz-source-note {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink-soft);
+    }
+
+    .quiz-situation-text {
+      font-size: 17px;
+      font-weight: 700;
+      line-height: 1.6;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+
+    .quiz-hint-box {
+      background: #FEF2F2;
+      border: 3px solid #DC2626;
+      box-shadow: 4px 4px 0 #991B1B;
+      color: #991B1B;
+      padding: 14px 16px;
+      margin-bottom: 16px;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.55;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      animation: quizShake 0.28s steps(3);
+    }
+
+    .quiz-hint-badge {
+      font-family: var(--font-display);
+      font-size: 14px;
+      background: #DC2626;
+      color: #FFFFFF;
+      border: 2px solid #7F1D1D;
+      padding: 3px 9px;
+      flex-shrink: 0;
+    }
+
+    @keyframes quizShake {
+      0%, 100% { transform: translateX(0); }
+      25% { transform: translateX(-5px); }
+      75% { transform: translateX(5px); }
+    }
+
+    .quiz-clear-box {
+      background: #ECFDF5;
+      border: 3px solid #059669;
+      box-shadow: 4px 4px 0 #065F46;
+      color: #065F46;
+      padding: 14px 18px;
+      margin-bottom: 18px;
+      font-family: var(--font-display);
+      font-size: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-section {
+      margin-bottom: 20px;
+    }
+
+    .quiz-section-label {
+      font-family: var(--font-display);
+      font-size: 18px;
+      color: var(--ink);
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .quiz-count-chip {
+      font-family: var(--font-display);
+      font-size: 14px;
+      background: #F3EEFF;
+      border: 2px solid var(--ink);
+      padding: 3px 10px;
+      color: var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .quiz-count-chip.is-done {
+      background: #D1FAE5;
+      color: #065F46;
+      border-color: #059669;
+    }
+
+    .quiz-options-col {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .quiz-options-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+    }
+
+    .quiz-choice-btn {
+      width: 100%;
+      min-height: 58px;
+      padding: 13px 15px;
+      background: #FFFFFF;
+      border: 3px solid var(--ink);
+      border-radius: 0;
+      box-shadow: inset 3px 3px 0 #FFFFFF, inset -3px -3px 0 #E5DEFA, 4px 4px 0 var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      text-align: left;
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1.5;
+      color: var(--ink);
+      cursor: pointer;
+      word-break: keep-all;
+      transition: transform 0.08s steps(2), box-shadow 0.08s steps(2), background-color 0.15s ease;
+    }
+
+    .quiz-choice-btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: inset 3px 3px 0 #FFFFFF, inset -3px -3px 0 #DDD6FE, 5px 5px 0 var(--ink);
+    }
+
+    .quiz-choice-btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .quiz-choice-btn.is-solved {
+      background: #ECFDF5;
+      border-color: #059669;
+      box-shadow: inset 3px 3px 0 #FFFFFF, inset -3px -3px 0 #A7F3D0, 4px 4px 0 #065F46;
+      color: #064E3B;
+    }
+
+    .quiz-choice-btn.is-wrong-picked {
+      background: #FEF2F2;
+      border-color: #DC2626;
+      color: #991B1B;
+    }
+
+    .quiz-choice-main {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex: 1;
+      min-width: 0;
+    }
+
+    .quiz-choice-ico {
+      width: 38px;
+      height: 38px;
+      border: 2.5px solid var(--ink);
+      background: #F5F3FF;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      box-shadow: inset 2px 2px 0 #FFFFFF;
+    }
+
+    .quiz-status-pill {
+      font-family: var(--font-display);
+      font-size: 14px;
+      padding: 4px 10px;
+      border: 2px solid var(--ink);
+      background: #F3F4F6;
+      color: var(--ink-soft);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .quiz-choice-btn.is-solved .quiz-status-pill {
+      background: #10B981;
+      border-color: #065F46;
+      color: #FFFFFF;
+    }
+
+    /* 1. 주도성: 디벗 검색 화면 + 내 학습 노트 2칸 + 집중 모드 콘솔 */
+    .agency-desk-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .pixel-tablet-screen {
+      background: #EEF2FF;
+      border: 3px solid var(--ink);
+      box-shadow: inset 3px 3px 0 #FFFFFF, 4px 4px 0 var(--ink);
+      padding: 12px 14px;
+    }
+
+    .pixel-window-bar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 2.5px solid var(--ink);
+      padding-bottom: 6px;
+      margin-bottom: 10px;
+      font-family: var(--font-display);
+      font-size: 14px;
+      color: var(--ink);
+    }
+
+    .pixel-search-pill {
+      background: #FFFFFF;
+      border: 2px solid var(--ink);
+      padding: 5px 9px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--ink);
+      margin-bottom: 8px;
+    }
+
+    .pixel-alert-snippet {
+      background: #FEF3C7;
+      border: 2px dashed #D97706;
+      padding: 8px 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #92400E;
+      line-height: 1.45;
+    }
+
+    .pixel-notebook {
+      background: #FFFDF7;
+      border: 3px solid var(--ink);
+      box-shadow: inset 3px 3px 0 #FFFFFF, 4px 4px 0 var(--ink);
+      padding: 12px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .notebook-slot {
+      border: 2.5px dashed #A78BFA;
+      background: #F5F3FF;
+      padding: 8px 10px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #6D28D9;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .notebook-slot.is-filled {
+      border-style: solid;
+      border-color: #059669;
+      background: #ECFDF5;
+      color: #065F46;
+      box-shadow: 2px 2px 0 #065F46;
+    }
+
+    .divot-mode-console {
+      background: #FFFFFF;
+      border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 14px;
+    }
+
+    .divot-mode-screen {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 10px 14px;
+      border: 2.5px solid var(--ink);
+      margin-bottom: 12px;
+      background: #FFF1F2;
+      font-family: var(--font-display);
+      font-size: 16px;
+      color: #9F1239;
+    }
+
+    .divot-mode-screen.is-focus {
+      background: #ECFDF5;
+      color: #065F46;
+      border-color: #059669;
+    }
+
+    /* 2. 합목적성: 칠판 목표 + 시각적 가방 + 2x2 디벗 앱 타일 */
+    .purpose-stage {
+      display: grid;
+      grid-template-columns: 1fr 220px;
+      gap: 12px;
+      margin-bottom: 14px;
+      align-items: stretch;
+    }
+
+    .pixel-chalkboard {
+      background: #1E4631;
+      border: 4px solid #78350F;
+      box-shadow: inset 0 0 0 2px #0F2E1E, 4px 4px 0 var(--ink);
+      padding: 14px 16px;
+      color: #FFFFFF;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .chalkboard-kicker {
+      font-family: var(--font-display);
+      font-size: 14px;
+      color: #FDE047;
+    }
+
+    .chalkboard-goal {
+      font-family: var(--font-display);
+      font-size: 20px;
+      line-height: 1.35;
+      color: #FFFFFF;
+    }
+
+    .pixel-backpack-panel {
+      background: #FFFBEB;
+      border: 3px solid var(--ink);
+      box-shadow: inset 3px 3px 0 #FFFFFF, 4px 4px 0 var(--ink);
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 8px;
+      text-align: center;
+    }
+
+    .backpack-pockets {
+      width: 100%;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 6px;
+    }
+
+    .backpack-pocket {
+      border: 2px dashed #D97706;
+      background: #FFFFFF;
+      padding: 6px 4px;
+      font-family: var(--font-display);
+      font-size: 13px;
+      color: #92400E;
+    }
+
+    .backpack-pocket.is-filled {
+      border: 2.5px solid #059669;
+      background: #D1FAE5;
+      color: #065F46;
+    }
+
+    .app-tile-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 11px;
+    }
+
+    .app-tile-btn {
+      background: #FFFFFF;
+      border: 3px solid var(--ink);
+      box-shadow: inset 3px 3px 0 #FFFFFF, inset -3px -3px 0 #FCE7F3, 4px 4px 0 var(--ink);
+      padding: 14px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-align: left;
+      cursor: pointer;
+      transition: transform 0.08s steps(2), box-shadow 0.08s steps(2);
+    }
+
+    .app-tile-btn:hover:not(:disabled) {
+      transform: translate(-1px, -1px);
+      box-shadow: inset 3px 3px 0 #FFFFFF, inset -3px -3px 0 #FBCFE8, 5px 5px 0 var(--ink);
+    }
+
+    .app-tile-btn:active:not(:disabled) {
+      transform: translate(3px, 3px);
+      box-shadow: 1px 1px 0 var(--ink);
+    }
+
+    .app-tile-btn.is-solved {
+      background: #ECFDF5;
+      border-color: #059669;
+      box-shadow: inset 3px 3px 0 #FFFFFF, inset -3px -3px 0 #A7F3D0, 4px 4px 0 #065F46;
+    }
+
+    .app-tile-btn.is-wrong-picked {
+      background: #FEF2F2;
+      border-color: #DC2626;
+    }
+
+    .app-tile-icon {
+      width: 48px;
+      height: 48px;
+      border: 2.5px solid var(--ink);
+      background: #FDF2F8;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .app-tile-btn.is-solved .app-tile-icon {
+      background: #D1FAE5;
+      border-color: #059669;
+    }
+
+    .app-tile-text {
+      flex: 1;
+      min-width: 0;
+      font-size: 15.5px;
+      font-weight: 700;
+      line-height: 1.45;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+
+    /* 3. 포용성: 모둠 책상 장면 + 모둠 게시판 창 + 하트 미터 */
+    .heart-meter-bar {
+      background: #FFF1F2;
+      border: 3px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      padding: 10px 14px;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-family: var(--font-display);
+      font-size: 16px;
+      color: #9F1239;
+    }
+
+    .classroom-scene-card {
+      background: #ECFDF5;
+      border: 3px solid var(--ink);
+      box-shadow: inset 3px 3px 0 #FFFFFF, 4px 4px 0 var(--ink);
+      padding: 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .classroom-scene-bubble {
+      flex: 1;
+      background: #FFFFFF;
+      border: 2.5px solid var(--ink);
+      padding: 10px 13px;
+      font-size: 15.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.45;
+      box-shadow: 2px 2px 0 var(--ink);
+    }
+
+    .board-scene-card {
+      background: #FFFFFF;
+      border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 14px;
+    }
+
+    .quiz-chat-bubble {
+      background: #FFF1F2;
+      border: 3px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      padding: 13px 16px;
+      margin-bottom: 12px;
+      font-size: 16.5px;
+      font-weight: 700;
+      color: #9F1239;
+      line-height: 1.5;
+    }
+
+    .quiz-chat-bubble.is-fixed {
+      background: #ECFDF5;
+      color: #065F46;
+      border-color: #059669;
+      box-shadow: 3px 3px 0 #065F46;
+    }
+
+    /* 4. 안전성: 보안관 카드 */
+    .quiz-threat-card,
+    .quiz-doc-card {
+      background: #FFFFFF;
+      border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .quiz-threat-card.is-defended,
+    .quiz-doc-card.is-tagged {
+      background: #ECFDF5;
+      border-color: #059669;
+      box-shadow: 4px 4px 0 #065F46;
+    }
+
+    .quiz-threat-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 8px;
+    }
+
+    .quiz-threat-tag {
+      font-family: var(--font-display);
+      font-size: 14px;
+      background: #FDE047;
+      border: 2px solid var(--ink);
+      padding: 3px 9px;
+      color: var(--ink);
+    }
+
+    .quiz-threat-body {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .quiz-threat-prompt {
+      font-size: 16.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.5;
+      word-break: keep-all;
+      flex: 1;
+    }
+
+    /* 5. 투명성: 선생님 허락 도장판 + 줄노트 보고서 시트 */
+    .notice-board-card {
+      background: #F0F9FF;
+      border: 3px solid var(--ink);
+      box-shadow: inset 3px 3px 0 #FFFFFF, 4px 4px 0 var(--ink);
+      padding: 14px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .notice-stamp-slot {
+      font-family: var(--font-display);
+      font-size: 15px;
+      padding: 8px 14px;
+      border: 2.5px dashed #64748B;
+      background: #FFFFFF;
+      color: #64748B;
+    }
+
+    .notice-stamp-slot.is-stamped {
+      border: 3px solid #0284C7;
+      background: #E0F2FE;
+      color: #0369A1;
+      transform: rotate(-3deg);
+      box-shadow: 3px 3px 0 #0369A1;
+    }
+
+    .report-paper-card {
+      background: repeating-linear-gradient(
+        180deg,
+        #FFFFFF 0px,
+        #FFFFFF 30px,
+        #E0F2FE 31px,
+        #FFFFFF 32px
+      );
+      border: 3px solid var(--ink);
+      box-shadow: 5px 5px 0 var(--ink);
+      padding: 16px 16px 14px 22px;
+      border-left: 8px solid #38BDF8;
+    }
+
+    .report-paper-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 2.5px solid var(--ink);
+      font-family: var(--font-display);
+      font-size: 17px;
+      color: var(--ink);
+    }
+
+    .sticker-badge-preview {
+      font-family: var(--font-display);
+      font-size: 14px;
+      padding: 4px 10px;
+      border: 2.5px dashed #94A3B8;
+      background: #F8FAFC;
+      color: #64748B;
+    }
+
+    .sticker-badge-preview.is-source {
+      border: 2.5px solid #0284C7;
+      background: #E0F2FE;
+      color: #0369A1;
+      transform: rotate(-2deg);
+      box-shadow: 2px 2px 0 #0369A1;
+    }
+
+    .sticker-badge-preview.is-mine {
+      border: 2.5px solid #059669;
+      background: #D1FAE5;
+      color: #065F46;
+      transform: rotate(2deg);
+      box-shadow: 2px 2px 0 #065F46;
+    }
+
+    @media (max-width: 680px) {
+      .quiz-options-grid,
+      .agency-desk-grid,
+      .purpose-stage,
+      .app-tile-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .classroom-scene-card {
+        flex-direction: column;
+        text-align: center;
+      }
+    }
+
+    /* ================= 4컷 만화 단계 (한 화면 맞춤 · 자동 진행 · 무설명 · 중앙 가치 개념 화면) ================= */
+    .flow-card.is-comic-mode {
+      padding: 14px 20px 16px;
+      max-width: 760px;
+    }
+
+    .flow-card.is-comic-mode .flow-top-row {
+      margin-bottom: 10px;
+    }
+
+    .comic-stage-wrap {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .comic-compact-bar {
+      width: 100%;
+      background: var(--val-tint, #F3EEFF);
+      border: 3px solid var(--ink);
+      box-shadow: 4px 4px 0 var(--ink);
+      padding: 10px 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .comic-compact-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .comic-title-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .comic-mini-badge {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+
+    .comic-compact-title {
+      font-family: var(--font-display);
+      font-size: 18px;
+      color: var(--ink);
+      line-height: 1.2;
+    }
+
+    .comic-compact-sub {
+      font-size: 12.5px;
+      font-weight: 800;
+      color: var(--val-color, #8B5CF6);
+    }
+
+    .comic-sound-btn {
+      font-family: var(--font-display);
+      font-size: 13.5px;
+      padding: 5px 11px;
+      background: #FFFFFF;
+      color: var(--ink);
+      border: 2.5px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.08s steps(2);
+    }
+
+    .comic-sound-btn:hover {
+      transform: translate(-1px, -1px);
+    }
+
+    .comic-sound-btn.is-muted {
+      background: #F3F4F6;
+      color: #6B7280;
+    }
+
+    .comic-progress-track {
+      width: 100%;
+      height: 12px;
+      background: #FFFFFF;
+      border: 2.5px solid var(--ink);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .comic-progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, var(--val-color, #8B5CF6), #FBBF24);
+      border-right: 2.5px solid var(--ink);
+      transition: width 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .comic-frame-box {
+      width: min(100%, 410px, 49vh);
+      aspect-ratio: 1 / 1;
+      position: relative;
+      border: 4px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+      background: #F3EEFF;
+      overflow: hidden;
+      animation: comicPanelIn 0.28s ease-out both;
+    }
+
+    @keyframes comicPanelIn {
+      from { opacity: 0.45; transform: scale(0.985); }
+      to { opacity: 1; transform: scale(1); }
+    }
+
+    .comic-frame-img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .comic-dialogue-overlay {
+      position: absolute;
+      left: 10px;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(255, 253, 247, 0.96);
+      border: 3px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      padding: 8px 12px;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+    }
+
+    .comic-speaker-pill {
+      flex-shrink: 0;
+      font-family: var(--font-display);
+      font-size: 14px;
+      padding: 3px 9px;
+      border: 2.5px solid var(--ink);
+      color: #FFFFFF;
+      background: var(--val-color, #8B5CF6);
+    }
+
+    .comic-speaker-pill.is-teacher {
+      background: #059669;
+    }
+
+    .comic-dialogue-text {
+      flex: 1;
+      font-size: 15.5px;
+      font-weight: 800;
+      line-height: 1.38;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+
+    .comic-replay-voice-btn {
+      flex-shrink: 0;
+      width: 34px;
+      height: 34px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 16px;
+      background: #FEF08A;
+      border: 2.5px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      cursor: pointer;
+      transition: transform 0.08s steps(2);
+    }
+
+    .comic-replay-voice-btn:hover {
+      transform: translate(-1px, -1px);
+    }
+
+    /* 4컷 완료 후 중앙에 뜨는 핵심 가치 개념 화면 */
+    .comic-concept-screen {
+      width: 100%;
+      min-height: min(410px, 49vh);
+      background: linear-gradient(135deg, #FFFFFF 0%, var(--val-tint, #F3EEFF) 100%);
+      border: 4px solid var(--ink);
+      box-shadow: 6px 6px 0 var(--ink);
+      padding: 26px 24px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      gap: 14px;
+      animation: comicPanelIn 0.32s ease-out both;
+    }
+
+    .comic-concept-badge {
+      width: 78px;
+      height: 78px;
+    }
+
+    .comic-concept-kicker {
+      font-family: var(--font-display);
+      font-size: 14px;
+      background: #FDE047;
+      border: 2.5px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      padding: 4px 12px;
+      color: var(--ink);
+    }
+
+    .comic-concept-title {
+      font-family: var(--font-display);
+      font-size: clamp(24px, 3.6vw, 30px);
+      color: var(--ink);
+      line-height: 1.25;
+    }
+
+    .comic-concept-main {
+      max-width: 560px;
+      font-size: clamp(17px, 2.3vw, 20px);
+      font-weight: 800;
+      color: var(--ink);
+      line-height: 1.5;
+      background: #FFFFFF;
+      border: 3px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      padding: 14px 18px;
+      word-break: keep-all;
+    }
+
+    .comic-concept-sub {
+      max-width: 540px;
+      font-size: 15.5px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      line-height: 1.6;
+      word-break: keep-all;
+    }
+
+    .flow-card.is-comic-mode .flow-actions {
+      margin-top: 12px;
+    }
+
+    @media (max-width: 560px) {
+      .comic-frame-box {
+        width: 100%;
+      }
+
+      .comic-dialogue-overlay {
+        gap: 7px;
+        padding: 8px 10px;
+      }
+
+      .comic-dialogue-text {
+        font-size: 14.5px;
+      }
+    }
+
+    /* ================= 화면 7: 세로 상장형 약속 다짐서 ================= */
+    .cert-screen-wrap {
+      max-width: 720px;
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 20px;
+    }
+
+    .cert-paper {
+      width: 100%;
+      max-width: 680px;
+      background: linear-gradient(180deg, #FFFDF7 0%, #FAF7FF 100%);
+      border: 4px solid var(--ink);
+      border-radius: 0;
+      box-shadow: 6px 6px 0 var(--ink);
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .cert-inner-frame {
+      flex: 1;
+      border: 3px solid #D97706;
+      border-radius: 0;
+      padding: 26px 24px 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+      position: relative;
+      background: #FFFFFF;
+    }
+
+    .cert-corner-star {
+      position: absolute;
+      width: 10px;
+      height: 10px;
+      background: #FBBF24;
+      border: 2px solid var(--ink);
+    }
+    .cert-corner-star.tl { top: 8px; left: 8px; }
+    .cert-corner-star.tr { top: 8px; right: 8px; }
+    .cert-corner-star.bl { bottom: 8px; left: 8px; }
+    .cert-corner-star.br { bottom: 8px; right: 8px; }
+
+    .cert-top-emblem {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+      text-align: center;
+      padding-bottom: 14px;
+      border-bottom: 3px dashed rgba(42, 34, 70, 0.18);
+    }
+
+    .cert-logo-circle {
+      width: 54px;
+      height: 54px;
+    }
+
+    .cert-school {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink-soft);
+    }
+
+    .cert-heading {
+      font-family: var(--font-display);
+      font-size: clamp(23px, 3.4vw, 30px);
+      color: var(--ink);
+      line-height: 1.25;
+      margin: 2px 0;
+    }
+
+    .cert-badges-row {
+      display: grid;
+      grid-template-columns: repeat(5, minmax(0, 1fr));
+      gap: 8px;
+      margin-top: 6px;
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .cert-badge-item {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .cert-badge-circle {
+      width: 48px;
+      height: 48px;
+    }
+
+    .cert-badge-label {
+      font-size: 12px;
+      font-weight: 800;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .cert-promises-section {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cert-promises-title {
+      font-family: var(--font-display);
+      font-size: 17px;
+      color: var(--ink);
+      text-align: center;
+      padding: 6px 12px;
+      background: #FEF3C7;
+      border: 2.5px solid var(--ink);
+      box-shadow: 2px 2px 0 var(--ink);
+      align-self: center;
+    }
+
+    .cert-promises-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cert-value-group {
+      background: var(--val-tint, #F8FAFC);
+      border: 2.5px solid var(--ink);
+      border-left: 7px solid var(--val-color, var(--violet));
+      padding: 10px 14px;
+      text-align: left;
+    }
+
+    .cert-value-head {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      font-family: var(--font-display);
+      font-size: 16px;
+      color: var(--ink);
+      margin-bottom: 6px;
+    }
+
+    .cert-value-num {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 22px;
+      height: 22px;
+      background: var(--val-color, var(--violet));
+      color: #FFFFFF;
+      font-size: 13px;
+      border: 2px solid var(--ink);
+    }
+
+    .cert-value-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+    }
+
+    .cert-value-items li {
+      font-size: 13.5px;
+      line-height: 1.5;
+      font-weight: 600;
+      color: var(--ink);
+      word-break: keep-all;
+      display: flex;
+      align-items: flex-start;
+      gap: 6px;
+    }
+
+    .cert-check-mark {
+      color: var(--val-color, #10B981);
+      font-weight: 900;
+      flex-shrink: 0;
+    }
+
+    .cert-pledge-declare {
+      background: #F5F3FF;
+      border: 3px solid var(--ink);
+      box-shadow: 3px 3px 0 var(--ink);
+      padding: 14px 18px;
+      text-align: center;
+      font-family: var(--font-display);
+      font-size: clamp(16px, 2.5vw, 19px);
+      line-height: 1.55;
+      color: var(--ink);
+      word-break: keep-all;
+    }
+
+    .cert-footer-block {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 12px;
+      padding-top: 14px;
+      border-top: 3px dashed rgba(42, 34, 70, 0.22);
+      text-align: center;
+    }
+
+    .cert-date {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink-soft);
+    }
+
+    .cert-bottom-identity {
+      width: 100%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      flex-wrap: wrap;
+      background: #FFFDF7;
+      border: 2.5px solid var(--ink);
+      padding: 12px 18px;
+    }
+
+    .cert-recipient-bottom {
+      font-size: 17px;
+      font-weight: 800;
+      color: var(--ink);
+      text-align: left;
+      word-break: keep-all;
+    }
+
+    .cert-sign-row {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 10px;
+      margin-left: auto;
+    }
+
+    .cert-sign-label {
+      font-size: 15px;
+      font-weight: 800;
+      color: var(--ink);
+    }
+
+    .cert-sign-box {
+      min-width: 120px;
+      height: 50px;
+      border-bottom: 2.5px solid var(--ink);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2px 6px;
+    }
+
+    .cert-sign-img {
+      height: 44px;
+      max-width: 150px;
+      object-fit: contain;
+    }
+
+    .cert-footer-school {
+      font-family: var(--font-display);
+      font-size: 16px;
+      color: var(--ink-soft);
+      letter-spacing: 0.5px;
+    }
+
+    .cert-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    /* 모바일 / 좁은 화면 대응 */
+    @media (max-width: 767px) {
+      .start-badges-row {
+        gap: 6px;
+      }
+
+      .start-badge-circle {
+        width: 50px;
+        height: 50px;
+      }
+
+      .start-badge-title {
+        font-size: 11px;
+      }
+
+      .roadmap-board {
+        aspect-ratio: auto;
+        min-height: auto;
+        padding: 20px 14px;
+      }
+
+      .roadmap-bg-img {
+        opacity: 0.4;
+      }
+
+      .roadmap-nodes {
+        height: auto;
+        display: flex;
+        flex-direction: column-reverse;
+        align-items: center;
+        gap: 18px;
+      }
+
+      .map-node-wrap {
+        position: static;
+        transform: none;
+        width: 100%;
+      }
+
+      .start-island-badge {
+        position: static;
+        transform: none;
+        margin-top: 4px;
+      }
+
+      .map-card-btn,
+      .goal-card-btn {
+        width: 100%;
+        max-width: 340px;
+      }
+
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .cert-inner-frame {
+        padding: 18px 14px 16px;
+      }
+
+      .cert-bottom-identity {
+        flex-direction: column;
+        align-items: stretch;
+      }
+
+      .cert-sign-row {
+        justify-content: flex-start;
+        margin-left: 0;
+      }
+
+      .cert-badge-circle {
+        width: 40px;
+        height: 40px;
+      }
+
+      .top-badge-name {
+        display: none;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <!-- 파스텔 하늘·별 배경 -->
+  <div class="sky-backdrop" aria-hidden="true">
+    <svg class="sky-stars" viewBox="0 0 1200 800" preserveAspectRatio="xMidYMid slice" shape-rendering="crispEdges">
+      <g fill="#FFFFFF" opacity="0.88">
+        <rect x="116" y="88" width="12" height="4" /><rect x="120" y="84" width="4" height="12" />
+        <rect x="974" y="118" width="16" height="4" /><rect x="980" y="112" width="4" height="16" />
+        <rect x="306" y="188" width="12" height="4" /><rect x="310" y="184" width="4" height="12" />
+        <rect x="834" y="238" width="12" height="4" /><rect x="838" y="234" width="4" height="12" />
+        <rect x="156" y="438" width="12" height="4" /><rect x="160" y="434" width="4" height="12" />
+        <rect x="1064" y="478" width="16" height="4" /><rect x="1070" y="472" width="4" height="16" />
+      </g>
+      <g fill="#FDE047" opacity="0.92">
+        <rect x="216" y="108" width="12" height="4" /><rect x="220" y="104" width="4" height="12" />
+        <rect x="666" y="78" width="12" height="4" /><rect x="670" y="74" width="4" height="12" />
+        <rect x="1086" y="208" width="12" height="4" /><rect x="1090" y="204" width="4" height="12" />
+        <rect x="476" y="148" width="10" height="4" /><rect x="479" y="145" width="4" height="10" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- 꽃가루 축하 레이어 -->
+  <div id="confetti-layer" class="confetti-layer" aria-hidden="true"></div>
+
+  <!-- 메인 앱 마운트 -->
+  <div id="app" class="app-shell"></div>
+
+  <script>
+    /* =========================================================================
+     *  메모리 상태 관리 (어디에도 저장하거나 전송하지 않습니다)
+     * ========================================================================= */
+    function createEmptyQuizProgress() {
+      return {
+        agency: { part1Picked: [], part2Solved: false },
+        purposefulness: { bag: [] },
+        inclusivity: { part1Solved: false, part2Solved: false },
+        safety: { solvedIds: [] },
+        transparency: { part1Solved: false, tags: {} }
+      };
+    }
+
+    const state = {
+      screen: "start",           // 'start' | 'roadmap' | 'valueStep' | 'reward' | 'certForm' | 'certView'
+      activeValueId: null,
+      activeStepIndex: 0,
+      lastEarnedValueId: null,
+      prevGaugePct: undefined,
+      // 가치별 약속·퀴즈·만화 상태
+      checkedPromises: {},       // { [valueId]: boolean[] }
+      comicProgress: {},         // { [valueId]: { currentCut, maxUnlockedCut, readCuts, waitLeft, completed } }
+      quizProgress: createEmptyQuizProgress(),
+      quizHint: {},              // { [valueId]: { msg: string, wrongKey: string } }
+      earnedBadges: {},          // { [valueId]: boolean }
+      student: {
+        grade: "",
+        classNum: "",
+        number: "",
+        name: "",
+        signatureDataUrl: ""
+      },
+      formError: "",
+      comicMuted: false,
+      // 그림 로드 성공/실패 여부 메모리 캐시 (깨진 그림 방지)
+      imageStatus: {}            // { [path]: 'loading' | 'loaded' | 'error' }
+    };
+
+    // 초기 체크 상태 구성
+    APP_CONFIG.values.forEach((v) => {
+      state.checkedPromises[v.id] = v.promises.map(() => false);
+      state.earnedBadges[v.id] = false;
+      if (v.comic && Array.isArray(v.comic.panels)) {
+        state.comicProgress[v.id] = {
+          currentCut: 0,
+          maxUnlockedCut: 0,
+          readCuts: v.comic.panels.map(() => false),
+          waitLeft: 0,
+          completed: false
+        };
+      }
+    });
+
+    /* =========================================================================
+     *  단계 확장 구조 (약속 앞뒤로 새 단계를 쉽게 끼워 넣을 수 있는 구조)
+     * ========================================================================= */
+    const STEP_LABELS = {
+      comic: "4컷 만화",
+      description: "가치 이해",
+      quiz: "상황 미션",
+      pledge: "가치 이해 · 약속 다짐"
+    };
+
+    const STEP_HANDLERS = {
+      comic: renderComicStep,
+      description: renderDescriptionStep,
+      pledge: renderPledgeStep,
+      quiz: renderQuizStep
+    };
+
+    function getStepsForValue(value) {
+      if (Array.isArray(value.steps) && value.steps.length > 0) {
+        return value.steps;
+      }
+      return APP_CONFIG.defaultStepFlow;
+    }
+
+    function getValueById(id) {
+      return APP_CONFIG.values.find((v) => v.id === id) || APP_CONFIG.values[0];
+    }
+
+    function getEarnedCount() {
+      return APP_CONFIG.values.filter((v) => state.earnedBadges[v.id]).length;
+    }
+
+    function areAllBadgesEarned() {
+      return getEarnedCount() === APP_CONFIG.values.length;
+    }
+
+    function areAllPromisesChecked(valueId) {
+      const checks = state.checkedPromises[valueId] || [];
+      return checks.length > 0 && checks.every(Boolean);
+    }
+
+    function isComicCompleted(valueId) {
+      const value = getValueById(valueId);
+      if (!value.comic) return true;
+      const c = state.comicProgress[valueId];
+      return Boolean(c && c.completed);
+    }
+
+    function isQuizSolved(valueId) {
+      const q = state.quizProgress[valueId];
+      if (!q) return true;
+      if (valueId === "agency") return q.part1Picked.length >= 2 && q.part2Solved;
+      if (valueId === "purposefulness") return q.bag.length >= 2;
+      if (valueId === "inclusivity") return q.part1Solved && q.part2Solved;
+      if (valueId === "safety") return q.solvedIds.length >= 3;
+      if (valueId === "transparency") return q.part1Solved && Boolean(q.tags.p1) && Boolean(q.tags.p2);
+      return true;
+    }
+
+    function canEarnBadge(value) {
+      const steps = getStepsForValue(value);
+      const comicOk = !steps.includes("comic") || isComicCompleted(value.id);
+      const promisesOk = !steps.includes("pledge") || areAllPromisesChecked(value.id);
+      const quizOk = !steps.includes("quiz") || isQuizSolved(value.id);
+      return comicOk && promisesOk && quizOk;
+    }
+
+    /* =========================================================================
+     *  이미지 사전 확인 및 Fallback 생성 (그림이 없으면 회색 원 + 가치 이름)
+     * ========================================================================= */
+    function preloadImage(path) {
+      if (!path || state.imageStatus[path]) return;
+      state.imageStatus[path] = "loading";
+      const img = new Image();
+      img.onload = () => {
+        state.imageStatus[path] = "loaded";
+        render();
+      };
+      img.onerror = () => {
+        state.imageStatus[path] = "error";
+        render();
+      };
+      img.src = path;
+    }
+
+    preloadImage(APP_CONFIG.logoPath);
+    APP_CONFIG.values.forEach((v) => {
+      preloadImage(v.badgePath);
+      if (v.comic && Array.isArray(v.comic.panels)) {
+        v.comic.panels.forEach((p) => preloadImage(p.img));
+      }
+    });
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#39;");
+    }
+
+    function buildLogoHtml(sizeClass = "", fontSizePx = 11) {
+      const status = state.imageStatus[APP_CONFIG.logoPath];
+      if (status === "loaded") {
+        return `
+          <div class="emblem-circle ${sizeClass}">
+            <img src="${escapeHtml(APP_CONFIG.logoPath)}" alt="${escapeHtml(APP_CONFIG.schoolName)} 교표" />
+          </div>
+        `;
+      }
+      const shortSchool = APP_CONFIG.schoolName.replace("초등학교", "").slice(0, 4) || "교표";
+      return `
+        <div class="emblem-circle ${sizeClass}">
+          <div class="fallback-circle is-logo" style="font-size:${fontSizePx}px;">
+            ${escapeHtml(shortSchool)}
+          </div>
+        </div>
+      `;
+    }
+
+    function buildBadgeHtml(value, isEarned, sizeClass = "", fontSizePx = 12) {
+      const status = state.imageStatus[value.badgePath];
+      const stateClass = isEarned ? "is-earned" : "is-locked";
+      if (status === "loaded") {
+        return `
+          <div class="emblem-circle ${stateClass} ${sizeClass}">
+            <img src="${escapeHtml(value.badgePath)}" alt="${escapeHtml(value.name)} 배지" />
+          </div>
+        `;
+      }
+      return `
+        <div class="emblem-circle ${stateClass} ${sizeClass}" style="--badge-color:${value.color}; --badge-tint:${value.tintBg};">
+          <div class="fallback-circle ${stateClass}" style="font-size:${fontSizePx}px;">
+            ${escapeHtml(value.name)}
+          </div>
+        </div>
+      `;
+    }
+
+    /* =========================================================================
+     *  상단 배지 바 (상시 표시)
+     * ========================================================================= */
+    function renderTopBar() {
+      const earnedCount = getEarnedCount();
+      const total = APP_CONFIG.values.length;
+
+      const badgeSlotsHtml = APP_CONFIG.values.map((v) => {
+        const earned = Boolean(state.earnedBadges[v.id]);
+        return `
+          <button
+            type="button"
+            class="top-badge-slot ${earned ? 'is-earned-slot' : ''}"
+            data-action="open-value"
+            data-value-id="${v.id}"
+            title="${escapeHtml(v.order + '. ' + v.name + (earned ? ' (획득 완료)' : ' (도전하기)'))}"
+            aria-label="${escapeHtml(v.name)} 배지 ${earned ? '획득 완료' : '미획득'}"
+          >
+            <div class="top-badge-circle">
+              ${buildBadgeHtml(v, earned, "", 9)}
+            </div>
+            <span class="top-badge-name">${escapeHtml(v.name)}</span>
+          </button>
+        `;
+      }).join("");
+
+      return `
+        <header class="top-bar">
+          <div class="top-bar-inner">
+            <div class="top-brand">
+              <div class="top-logo-wrap">
+                ${buildLogoHtml("", 10)}
+              </div>
+              <div class="top-brand-text">
+                <span class="top-school">${escapeHtml(APP_CONFIG.schoolName)}</span>
+                <span class="top-title">${escapeHtml(APP_CONFIG.pledgeTitle)}</span>
+              </div>
+            </div>
+            <div class="top-badges-group">
+              <div class="top-badges-strip" role="list" aria-label="모은 배지 현황">
+                ${badgeSlotsHtml}
+              </div>
+              <div class="top-badge-count" aria-label="배지 획득 개수">${earnedCount}/${total}</div>
+            </div>
+          </div>
+        </header>
+      `;
+    }
+
+    /* =========================================================================
+     *  화면 1: 시작 화면
+     * ========================================================================= */
+    function renderStartScreen() {
+      const badgesHtml = APP_CONFIG.values.map((v) => `
+        <div class="start-badge-item">
+          <div class="start-badge-circle">
+            ${buildBadgeHtml(v, false, "", 13)}
+          </div>
+          <span class="start-badge-title">${v.order}. ${escapeHtml(v.name)}</span>
+        </div>
+      `).join("");
+
+      return `
+        <main class="stage">
+          <section class="game-card start-card">
+            <div class="start-school-row">
+              <div class="start-logo-box">
+                ${buildLogoHtml("", 15)}
+              </div>
+              <div class="start-school-name">${escapeHtml(APP_CONFIG.schoolName)}</div>
+            </div>
+
+            <h1 class="start-main-title">${escapeHtml(APP_CONFIG.pledgeTitle)}</h1>
+            <p class="start-subtitle">
+              5가지 핵심 가치 길을 따라 약속을 다짐하고 나만의 배지와 인증서를 완성해 보세요!
+            </p>
+
+            <div class="start-badges-panel">
+              <div class="start-badges-label">앞으로 모을 배지 5개</div>
+              <div class="start-badges-row">
+                ${badgesHtml}
+              </div>
+            </div>
+
+            <button type="button" class="btn-game btn-start-hero" data-action="go-roadmap">
+              START
+            </button>
+          </section>
+        </main>
+      `;
+    }
+
+    /* =========================================================================
+     *  화면 2: 가치 탐험 로드맵 (레퍼런스 게임 지도 스타일)
+     * ========================================================================= */
+    function renderRoadmapScreen() {
+      const allEarned = areAllBadgesEarned();
+      const earnedCount = getEarnedCount();
+      const total = APP_CONFIG.values.length;
+
+      const nodePositions = ["node-v1", "node-v2", "node-v3", "node-v4", "node-v5"];
+
+      const valueNodesHtml = APP_CONFIG.values.map((v, idx) => {
+        const earned = Boolean(state.earnedBadges[v.id]);
+        const posClass = nodePositions[idx] || "node-v1";
+        return `
+          <div class="map-node-wrap ${posClass}">
+            <svg class="map-pin" viewBox="0 0 12 14" shape-rendering="crispEdges" aria-hidden="true">
+              <rect x="3" y="0" width="6" height="1" fill="#2A2246"/>
+              <rect x="2" y="1" width="8" height="1" fill="#2A2246"/>
+              <rect x="1" y="2" width="10" height="5" fill="#2A2246"/>
+              <rect x="2" y="7" width="8" height="2" fill="#2A2246"/>
+              <rect x="3" y="9" width="6" height="2" fill="#2A2246"/>
+              <rect x="4" y="11" width="4" height="2" fill="#2A2246"/>
+              <rect x="5" y="13" width="2" height="1" fill="#2A2246"/>
+              <rect x="3" y="1" width="6" height="6" fill="${earned ? '#10B981' : '#EC4899'}"/>
+              <rect x="2" y="2" width="8" height="4" fill="${earned ? '#10B981' : '#EC4899'}"/>
+              <rect x="3" y="7" width="6" height="2" fill="${earned ? '#10B981' : '#EC4899'}"/>
+              <rect x="4" y="9" width="4" height="2" fill="${earned ? '#10B981' : '#EC4899'}"/>
+              <rect x="5" y="11" width="2" height="2" fill="${earned ? '#10B981' : '#EC4899'}"/>
+              <rect x="5" y="3" width="2" height="2" fill="#FFFFFF"/>
+            </svg>
+            <button
+              type="button"
+              class="map-card-btn ${earned ? 'is-earned' : ''}"
+              data-action="open-value"
+              data-value-id="${v.id}"
+            >
+              <div class="map-card-badge">
+                ${buildBadgeHtml(v, earned, "", 11)}
+              </div>
+              <div class="map-card-info">
+                <span class="map-card-step">${v.order}단계 · 핵심 가치</span>
+                <span class="map-card-name">${escapeHtml(v.name)}</span>
+                <span class="map-card-status">${earned ? '배지 획득 완료 ★' : '눌러서 도전하기'}</span>
+              </div>
+            </button>
+          </div>
+        `;
+      }).join("");
+
+      const goalNodeHtml = `
+        <div class="map-node-wrap node-goal">
+          <button
+            type="button"
+            class="goal-card-btn ${allEarned ? 'is-unlocked' : 'is-locked'}"
+            data-action="open-cert-form"
+            ${allEarned ? '' : 'disabled'}
+          >
+            <div class="goal-trophy-icon" aria-hidden="true">
+              <svg width="28" height="28" viewBox="0 0 14 14" shape-rendering="crispEdges">
+                <rect x="3" y="2" width="8" height="5" fill="${allEarned ? '#FBBF24' : '#9CA3AF'}"/>
+                <rect x="4" y="7" width="6" height="2" fill="${allEarned ? '#F59E0B' : '#9CA3AF'}"/>
+                <rect x="1" y="3" width="2" height="3" fill="${allEarned ? '#D97706' : '#6B7280'}"/>
+                <rect x="11" y="3" width="2" height="3" fill="${allEarned ? '#D97706' : '#6B7280'}"/>
+                <rect x="6" y="9" width="2" height="2" fill="#2A2246"/>
+                <rect x="4" y="11" width="6" height="2" fill="#2A2246"/>
+                <rect x="5" y="3" width="2" height="2" fill="#FEF08A"/>
+              </svg>
+            </div>
+            <div class="map-card-info">
+              <span class="map-card-step">최종 목표</span>
+              <span class="map-card-name">인증서 받기</span>
+              <span class="map-card-status">
+                ${allEarned ? '모두 완료! 눌러서 인증서 만들기' : `배지 5개를 모으면 열려요 (${earnedCount}/${total})`}
+              </span>
+            </div>
+          </button>
+        </div>
+      `;
+
+      return `
+        ${renderTopBar()}
+        <main class="stage">
+          <div class="roadmap-header">
+            <h1 class="roadmap-heading">핵심 가치 탐험 로드맵</h1>
+            <p class="roadmap-sub">길을 따라 원하는 핵심 가치를 골라 약속을 다짐해 보세요</p>
+          </div>
+
+          <section class="roadmap-board" aria-label="5대 핵심 가치 탐험 지도">
+            <img
+              class="roadmap-bg-img"
+              src="${escapeHtml(APP_CONFIG.roadmapBgPath)}"
+              alt=""
+              aria-hidden="true"
+              onerror="this.style.display='none'"
+            />
+
+            <div class="roadmap-nodes">
+              <div class="start-island-badge">START</div>
+              ${valueNodesHtml}
+              ${goalNodeHtml}
+            </div>
+          </section>
+        </main>
+      `;
+    }
+
+    /* =========================================================================
+     *  화면 3 & 4: 가치별 단계 화면 (설명 → 약속, 단계 추가 시 자동 연동)
+     * ========================================================================= */
+    function renderStepTrail(value, currentIndex) {
+      const steps = getStepsForValue(value);
+      const trailItems = steps.map((stepKey, idx) => {
+        const label = STEP_LABELS[stepKey] || stepKey;
+        const cls = idx < currentIndex ? "is-done" : idx === currentIndex ? "is-active" : "";
+        return `<span class="step-trail-item ${cls}" style="--active-color:${value.color}">${idx + 1}. ${escapeHtml(label)}</span>`;
+      });
+      trailItems.push(`<span class="step-trail-item">배지 획득</span>`);
+      return `<div class="step-trail" aria-label="진행 단계">${trailItems.join(' <span aria-hidden="true">→</span> ')}</div>`;
+    }
+
+    function renderValueStepScreen() {
+      const value = getValueById(state.activeValueId);
+      const steps = getStepsForValue(value);
+      const stepKey = steps[state.activeStepIndex] || steps[0];
+      const handler = STEP_HANDLERS[stepKey] || renderDescriptionStep;
+      return `
+        ${renderTopBar()}
+        <main class="stage">
+          ${handler(value, state.activeStepIndex, steps)}
+        </main>
+      `;
+    }
+
+    function buildGaugeBadgeHtml(value, percent, isAnimating = false, fontSizePx = 13) {
+      const clamped = Math.max(0, Math.min(100, percent));
+      return `
+        <div
+          class="gauge-badge-wrap ${isAnimating ? 'is-animating' : ''}"
+          style="--gauge-pct: ${clamped}%; --badge-color: ${value.color}; --badge-tint: ${value.tintBg};"
+        >
+          <div class="gauge-badge-base">
+            ${buildBadgeHtml(value, false, "", fontSizePx)}
+          </div>
+          <div class="gauge-badge-fill">
+            ${buildBadgeHtml(value, true, "", fontSizePx)}
+          </div>
+          <div class="gauge-wave-line" aria-hidden="true"></div>
+        </div>
+      `;
+    }
+
+    // (선택적 단계용) 단독 가치 설명 화면 렌더러
+    function renderDescriptionStep(value, stepIndex, steps) {
+      const earned = Boolean(state.earnedBadges[value.id]);
+      const isLastStep = stepIndex >= steps.length - 1;
+      const nextLabel = isLastStep ? "배지 받기" : "약속 확인하러 가기 →";
+
+      return `
+        <section class="game-card flow-card">
+          <div class="flow-top-row">
+            <button type="button" class="btn-game btn-secondary btn-sm" data-action="go-roadmap">
+              ← 로드맵으로
+            </button>
+            ${renderStepTrail(value, stepIndex)}
+          </div>
+
+          <div class="value-mission-banner" style="--val-color:${value.color}; --val-tint:${value.tintBg};">
+            <div class="mission-top">
+              <div class="value-hero-badge">
+                ${buildGaugeBadgeHtml(value, earned ? 100 : 0, false, 13)}
+              </div>
+              <div class="value-hero-meta">
+                <div class="value-hero-kicker">${value.order}번째 핵심 가치</div>
+                <h1 class="value-hero-title">${escapeHtml(value.name)}</h1>
+              </div>
+            </div>
+            <div class="mission-desc-plaque">
+              <div class="mission-desc-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 10 10" shape-rendering="crispEdges" fill="currentColor">
+                  <rect x="4" y="1" width="2" height="8" />
+                  <rect x="1" y="4" width="8" height="2" />
+                  <rect x="3" y="3" width="4" height="4" />
+                </svg>
+              </div>
+              <p class="mission-desc-text">${escapeHtml(value.description)}</p>
+            </div>
+          </div>
+
+          <div class="flow-actions">
+            <button type="button" class="btn-game btn-secondary" data-action="go-roadmap">
+              다른 가치 고르기
+            </button>
+            <button type="button" class="btn-game btn-primary" data-action="next-value-step">
+              ${nextLabel}
+            </button>
+          </div>
+        </section>
+      `;
+    }
+
+    /* =========================================================================
+     *  화면 2-1: 4컷 만화 단계 (자동 진행 · 1~4컷 무설명 · 4컷 후 중앙 핵심 개념 화면)
+     * ========================================================================= */
+    function getComicGaugePct(value) {
+      if (state.earnedBadges[value.id]) return 100;
+      const comic = value.comic;
+      const cState = state.comicProgress[value.id];
+      if (!comic || !cState) return 0;
+      if (cState.completed) return 20;
+      const total = comic.panels.length || 4;
+      const readCount = cState.readCuts.filter(Boolean).length;
+      const activeProgress = Math.max(readCount, cState.currentCut + 0.35);
+      return Math.min(20, Math.round((activeProgress / total) * 20));
+    }
+
+    function renderComicStep(value, stepIndex, steps) {
+      const comic = value.comic;
+      if (!comic) return renderQuizStep(value, stepIndex, steps);
+
+      const cState = state.comicProgress[value.id];
+      const panels = comic.panels;
+      const total = panels.length; // 4컷 (0..3), 4 = 중앙 핵심 개념 화면
+      const currentCut = Math.max(0, Math.min(total, cState.currentCut));
+      const isConceptView = currentCut === total;
+      const isCurrentRead = isConceptView || Boolean(cState.readCuts[currentCut]);
+      const progressPct = isConceptView ? 100 : Math.round(((currentCut + 1) / total) * 100);
+      const gaugePct = getComicGaugePct(value);
+      const hasPrevStep = stepIndex > 0;
+
+      let stageBodyHtml = "";
+      if (isConceptView) {
+        stageBodyHtml = `
+          <div class="comic-concept-screen">
+            <div class="comic-concept-badge">
+              ${buildGaugeBadgeHtml(value, 20, true, 16)}
+            </div>
+            <span class="comic-concept-kicker">만화 속 핵심 가치 정리</span>
+            <h2 class="comic-concept-title">${escapeHtml(comic.summaryTitle)}</h2>
+            <div class="comic-concept-main">${escapeHtml(value.description)}</div>
+            <p class="comic-concept-sub">${escapeHtml(comic.summaryBody)}</p>
+          </div>
+        `;
+      } else {
+        const panel = panels[currentCut];
+        const isTeacher = panel.speaker === "선생님";
+        stageBodyHtml = `
+          <div class="comic-frame-box">
+            <img class="comic-frame-img" src="${escapeHtml(panel.img)}" alt="${currentCut + 1}컷" />
+            <div class="comic-dialogue-overlay">
+              <span class="comic-speaker-pill ${isTeacher ? 'is-teacher' : ''}">${escapeHtml(panel.speaker)}</span>
+              <p class="comic-dialogue-text">${escapeHtml(panel.line)}</p>
+              ${panel.audio ? `<button type="button" class="comic-replay-voice-btn" data-action="comic-play-voice" title="대사 다시 듣기" aria-label="대사 다시 듣기">🔊</button>` : ''}
+            </div>
+          </div>
+        `;
+      }
+
+      let actionsHtml = "";
+      if (isConceptView) {
+        actionsHtml = `
+          <button type="button" class="btn-game btn-secondary btn-sm" data-action="comic-replay" data-value-id="${value.id}">
+            ← 만화 다시 보기
+          </button>
+          <button type="button" class="btn-game btn-gold" data-action="next-value-step">
+            상황 미션 풀러 가기 →
+          </button>
+        `;
+      } else {
+        const prevBtn = currentCut > 0
+          ? `<button type="button" class="btn-game btn-secondary btn-sm" data-action="comic-prev" data-value-id="${value.id}">← 이전 컷</button>`
+          : `<button type="button" class="btn-game btn-secondary btn-sm" data-action="go-roadmap">로드맵으로</button>`;
+        const nextBtn = isCurrentRead
+          ? `<button type="button" class="btn-game btn-primary btn-sm" data-action="comic-next" data-value-id="${value.id}">${currentCut === total - 1 ? '핵심 가치 보기 →' : '다음 컷 →'}</button>`
+          : `<button id="comic-next-btn" type="button" class="btn-game btn-primary btn-sm" disabled>자동 진행 중...</button>`;
+        actionsHtml = `${prevBtn}${nextBtn}`;
+      }
+
+      return `
+        <section class="game-card flow-card is-comic-mode">
+          <div class="flow-top-row">
+            <button
+              type="button"
+              class="btn-game btn-secondary btn-sm"
+              data-action="${hasPrevStep ? 'prev-value-step' : 'go-roadmap'}"
+            >
+              ${hasPrevStep ? '← 이전 단계' : '← 로드맵으로'}
+            </button>
+            ${renderStepTrail(value, stepIndex)}
+          </div>
+
+          <div class="comic-stage-wrap" style="--val-color:${value.color}; --val-tint:${value.tintBg};">
+            <div class="comic-compact-bar">
+              <div class="comic-compact-top">
+                <div class="comic-title-group">
+                  <div class="comic-mini-badge">
+                    ${buildGaugeBadgeHtml(value, gaugePct, false, 10)}
+                  </div>
+                  <div>
+                    <div class="comic-compact-sub">${value.order}번째 핵심 가치 · ${escapeHtml(value.name)}</div>
+                    <h1 class="comic-compact-title">${escapeHtml(comic.title)}</h1>
+                  </div>
+                </div>
+                <button
+                  type="button"
+                  class="comic-sound-btn ${state.comicMuted ? 'is-muted' : ''}"
+                  data-action="comic-toggle-mute"
+                  aria-pressed="${state.comicMuted ? 'true' : 'false'}"
+                >
+                  ${state.comicMuted ? '🔇 소리 꺼짐' : '🔊 소리 켜짐'}
+                </button>
+              </div>
+
+              <div class="comic-progress-track" role="progressbar" aria-valuemin="1" aria-valuemax="${total}" aria-valuenow="${Math.min(total, currentCut + 1)}">
+                <div class="comic-progress-fill" style="width:${progressPct}%;"></div>
+              </div>
+            </div>
+
+            ${stageBodyHtml}
+          </div>
+
+          <div class="flow-actions">
+            ${actionsHtml}
+          </div>
+        </section>
+      `;
+    }
+
+    // 통합 화면 2단계: 가치 설명 배너 + 3개 약속 다짐 카드 (3번째 클릭 시 자동 배지 수령)
+    function renderPledgeStep(value, stepIndex, steps) {
+      const earned = Boolean(state.earnedBadges[value.id]);
+      const checks = state.checkedPromises[value.id] || [];
+      const total = value.promises.length || 3;
+      const checkedCount = checks.filter(Boolean).length;
+      const remaining = Math.max(0, total - checkedCount);
+      const allChecked = areAllPromisesChecked(value.id);
+      const hasComicBefore = steps.includes("comic") && stepIndex > steps.indexOf("comic");
+      const hasQuizBefore = steps.includes("quiz") && stepIndex > steps.indexOf("quiz");
+      const basePct = hasQuizBefore ? (hasComicBefore ? 50 : 40) : (hasComicBefore ? 20 : 0);
+      const gaugePct = earned ? 100 : Math.round(basePct + (checkedCount / total) * (100 - basePct));
+      const startGaugePct = state.prevGaugePct !== undefined ? state.prevGaugePct : gaugePct;
+
+      const cardsHtml = value.promises.map((text, idx) => {
+        const isChecked = Boolean(checks[idx]);
+        return `
+          <button
+            type="button"
+            class="pledge-card-btn ${isChecked ? 'is-checked' : ''}"
+            style="--checked-tint:${value.tintBg}; --checked-color:${value.color};"
+            data-action="toggle-promise"
+            data-value-id="${value.id}"
+            data-promise-idx="${idx}"
+            aria-pressed="${isChecked ? 'true' : 'false'}"
+          >
+            <div class="pledge-card-left">
+              <span class="pledge-num">${idx + 1}</span>
+              <span class="pledge-text">${escapeHtml(text)}</span>
+            </div>
+            <span class="pledge-stamp">
+              ${isChecked ? '약속!' : '눌러서 다짐'}
+            </span>
+          </button>
+        `;
+      }).join("");
+
+      const hasPrev = stepIndex > 0;
+      const hasNextExtraStep = stepIndex < steps.length - 1;
+
+      return `
+        <section class="game-card flow-card">
+          <div class="flow-top-row">
+            <button
+              type="button"
+              class="btn-game btn-secondary btn-sm"
+              data-action="${hasPrev ? 'prev-value-step' : 'go-roadmap'}"
+            >
+              ${hasPrev ? '← 상황 미션 다시 보기' : '← 로드맵으로'}
+            </button>
+            ${renderStepTrail(value, stepIndex)}
+          </div>
+
+          <div class="value-mission-banner" data-target-pct="${gaugePct}" style="--val-color:${value.color}; --val-tint:${value.tintBg}; --gauge-pct:${startGaugePct}%;">
+            <svg class="mission-sparkle mission-sparkle-tr" width="18" height="18" viewBox="0 0 9 9" shape-rendering="crispEdges" fill="${value.color}" aria-hidden="true">
+              <rect x="4" y="0" width="1" height="9" /><rect x="0" y="4" width="9" height="1" /><rect x="3" y="3" width="3" height="3" />
+            </svg>
+            <svg class="mission-sparkle mission-sparkle-bl" width="14" height="14" viewBox="0 0 9 9" shape-rendering="crispEdges" fill="#FBBF24" aria-hidden="true">
+              <rect x="4" y="0" width="1" height="9" /><rect x="0" y="4" width="9" height="1" /><rect x="3" y="3" width="3" height="3" />
+            </svg>
+
+            <div class="mission-top">
+              <div class="value-hero-badge">
+                ${buildGaugeBadgeHtml(value, startGaugePct, false, 13)}
+              </div>
+              <div class="value-hero-meta">
+                <div class="value-hero-kicker">${value.order}번째 핵심 가치</div>
+                <div class="value-hero-title-row">
+                  <h1 class="value-hero-title">${escapeHtml(value.name)}</h1>
+                  <span class="mission-gauge-text">배지 게이지 ${checkedCount}/${total}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="mission-desc-plaque">
+              <div class="mission-desc-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 10 10" shape-rendering="crispEdges" fill="currentColor">
+                  <rect x="4" y="1" width="2" height="8" />
+                  <rect x="1" y="4" width="8" height="2" />
+                  <rect x="3" y="3" width="4" height="4" />
+                </svg>
+              </div>
+              <p class="mission-desc-text">${escapeHtml(value.description)}</p>
+            </div>
+
+            <div class="mission-progress-track" aria-hidden="true">
+              <div class="mission-progress-fill"></div>
+            </div>
+          </div>
+
+          <div class="pledge-guide">
+            <span>아래 3가지 약속을 차례로 누르면 배지가 자동으로 열려요!</span>
+            <span>${allChecked ? '약속을 모두 다짐했어요!' : `남은 약속 ${remaining}개`}</span>
+          </div>
+
+          <div class="pledge-list">
+            ${cardsHtml}
+          </div>
+
+          <div class="flow-actions">
+            <button type="button" class="btn-game btn-secondary" data-action="go-roadmap">
+              로드맵으로
+            </button>
+            ${earned || (allChecked && hasNextExtraStep) ? `
+              <button type="button" class="btn-game btn-gold" data-action="next-value-step">
+                ${hasNextExtraStep ? '다음 단계로 →' : '배지 축하 화면 보기 ★'}
+              </button>
+            ` : ''}
+          </div>
+        </section>
+      `;
+    }
+
+    /* =========================================================================
+     *  화면 3: 시각적 상황 미션 퀴즈 (가치별 맞춤형 게임 화면 + 오답 시 힌트 후 재선택)
+     * ========================================================================= */
+    function getQuizGaugePct(value, stepIndex = 0, steps = []) {
+      if (state.earnedBadges[value.id]) return 100;
+      const q = state.quizProgress[value.id];
+      const hasComicBefore = Array.isArray(steps) && steps.includes("comic") && stepIndex > steps.indexOf("comic");
+      const basePct = hasComicBefore ? 20 : 0;
+      const targetTop = hasComicBefore ? 50 : 40;
+      if (!q) return basePct;
+      let ratio = 0;
+      if (value.id === "agency") {
+        const done = Math.min(2, q.part1Picked.length) + (q.part2Solved ? 1 : 0);
+        ratio = done / 3;
+      } else if (value.id === "purposefulness") {
+        ratio = Math.min(2, q.bag.length) / 2;
+      } else if (value.id === "inclusivity") {
+        ratio = ((q.part1Solved ? 1 : 0) + (q.part2Solved ? 1 : 0)) / 2;
+      } else if (value.id === "safety") {
+        ratio = Math.min(3, q.solvedIds.length) / 3;
+      } else if (value.id === "transparency") {
+        const done = (q.part1Solved ? 1 : 0) + (q.tags.p1 ? 1 : 0) + (q.tags.p2 ? 1 : 0);
+        ratio = done / 3;
+      }
+      return Math.round(basePct + ratio * (targetTop - basePct));
+    }
+
+    function getMissionPixelIcon(kind) {
+      const icons = {
+        check: `<svg width="26" height="26" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="2" y="2" width="8" height="8" fill="#8B5CF6"/><rect x="3" y="3" width="6" height="6" fill="#FFFFFF"/><rect x="4" y="5" width="4" height="1" fill="#8B5CF6"/><rect x="4" y="7" width="3" height="1" fill="#8B5CF6"/></svg>`,
+        copy: `<svg width="26" height="26" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="2" y="1" width="6" height="7" fill="#9CA3AF"/><rect x="4" y="4" width="6" height="7" fill="#E5E7EB"/><rect x="5" y="6" width="4" height="1" fill="#4B5563"/></svg>`,
+        think: `<svg width="26" height="26" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="4" y="1" width="4" height="5" fill="#FDE047"/><rect x="3" y="2" width="6" height="3" fill="#FDE047"/><rect x="4" y="7" width="4" height="2" fill="#9CA3AF"/><rect x="5" y="9" width="2" height="2" fill="#4B5563"/></svg>`,
+        goal1: `<svg width="30" height="30" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="2" y="2" width="5" height="5" fill="#BFDBFE"/><rect x="1" y="3" width="1" height="3" fill="#EC4899"/><rect x="7" y="3" width="1" height="3" fill="#EC4899"/><rect x="3" y="1" width="3" height="1" fill="#EC4899"/><rect x="3" y="7" width="3" height="1" fill="#EC4899"/><rect x="7" y="7" width="3" height="3" fill="#EC4899"/></svg>`,
+        fun: `<svg width="30" height="30" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="2" y="2" width="8" height="8" fill="#F472B6"/><rect x="3" y="4" width="2" height="2" fill="#FFFFFF"/><rect x="7" y="4" width="2" height="2" fill="#FFFFFF"/><rect x="4" y="7" width="4" height="2" fill="#FEF08A"/></svg>`,
+        goal2: `<svg width="30" height="30" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="2" y="1" width="8" height="10" fill="#FDE047"/><rect x="3" y="3" width="6" height="7" fill="#FFFFFF"/><rect x="4" y="4" width="4" height="1" fill="#EC4899"/><rect x="4" y="6" width="4" height="1" fill="#EC4899"/><rect x="4" y="8" width="3" height="1" fill="#EC4899"/></svg>`,
+        random: `<svg width="30" height="30" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="2" y="2" width="3" height="3" fill="#A78BFA"/><rect x="7" y="2" width="3" height="3" fill="#FBBF24"/><rect x="2" y="7" width="3" height="3" fill="#38BDF8"/><rect x="7" y="7" width="3" height="3" fill="#FB7185"/></svg>`,
+        t1: `<svg width="32" height="32" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="4" y="1" width="4" height="4" fill="#93C5FD"/><rect x="5" y="2" width="2" height="3" fill="#FFFBEB"/><rect x="2" y="5" width="8" height="6" fill="#F59E0B"/><rect x="5" y="7" width="2" height="2" fill="#2A2246"/></svg>`,
+        t2: `<svg width="32" height="32" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="1" y="2" width="10" height="7" fill="#F87171"/><rect x="2" y="3" width="8" height="5" fill="#1E293B"/><rect x="5" y="4" width="3" height="3" fill="#FDE047"/><rect x="4" y="9" width="4" height="2" fill="#475569"/></svg>`,
+        t3: `<svg width="32" height="32" viewBox="0 0 12 12" shape-rendering="crispEdges"><rect x="4" y="2" width="4" height="5" fill="#FBBF24"/><rect x="3" y="5" width="6" height="3" fill="#F59E0B"/><rect x="2" y="8" width="8" height="1" fill="#2A2246"/><rect x="5" y="9" width="2" height="2" fill="#EF4444"/></svg>`
+      };
+      return icons[kind] || icons.check;
+    }
+
+    function renderQuizBody(value) {
+      const quiz = value.quiz;
+      const q = state.quizProgress[value.id];
+      const hintObj = state.quizHint[value.id] || {};
+      const wrongKey = hintObj.wrongKey || "";
+
+      if (!quiz) return "";
+
+      /* ---- 1. 주도성: 디벗 검색 화면 + 내 학습 노트 2칸 + 집중 모드 콘솔 ---- */
+      if (quiz.type === "agency") {
+        const picked1 = q.part1Picked.includes("check");
+        const picked2 = q.part1Picked.includes("think");
+        const p1Html = quiz.part1Options.map((opt) => {
+          const picked = q.part1Picked.includes(opt.id);
+          const isWrong = wrongKey === `p1:${opt.id}`;
+          return `
+            <button
+              type="button"
+              class="quiz-choice-btn ${picked ? 'is-solved' : ''} ${isWrong ? 'is-wrong-picked' : ''}"
+              data-action="quiz-pick"
+              data-value-id="${value.id}"
+              data-part="part1"
+              data-opt-id="${opt.id}"
+              ${picked ? 'disabled' : ''}
+            >
+              <span class="quiz-choice-main">
+                <span class="quiz-choice-ico" aria-hidden="true">${getMissionPixelIcon(opt.id)}</span>
+                <span>${escapeHtml(opt.text)}</span>
+              </span>
+              <span class="quiz-status-pill">${picked ? '노트에 담김 ✓' : '고르기'}</span>
+            </button>
+          `;
+        }).join("");
+
+        const p2Html = quiz.part2Options.map((opt) => {
+          const solved = q.part2Solved && opt.correct;
+          const isWrong = wrongKey === `p2:${opt.id}`;
+          return `
+            <button
+              type="button"
+              class="quiz-choice-btn ${solved ? 'is-solved' : ''} ${isWrong ? 'is-wrong-picked' : ''}"
+              data-action="quiz-pick"
+              data-value-id="${value.id}"
+              data-part="part2"
+              data-opt-id="${opt.id}"
+              ${q.part2Solved ? 'disabled' : ''}
+            >
+              <span>${escapeHtml(opt.text)}</span>
+              <span class="quiz-status-pill">${solved ? '집중 ON ★' : '누르기'}</span>
+            </button>
+          `;
+        }).join("");
+
+        return `
+          <div class="quiz-section">
+            <div class="quiz-section-label">
+              <span>${escapeHtml(quiz.part1Label)}</span>
+              <span class="quiz-count-chip ${q.part1Picked.length >= 2 ? 'is-done' : ''}">${Math.min(2, q.part1Picked.length)}/2 완료</span>
+            </div>
+
+            <div class="agency-desk-grid">
+              <div class="pixel-tablet-screen">
+                <div class="pixel-window-bar">
+                  <span>🌐 디벗 인터넷 검색창</span>
+                  <span>?</span>
+                </div>
+                <div class="pixel-search-pill">🔍 강아지는 하루에 얼마나 날까?</div>
+                <div class="pixel-alert-snippet">
+                  "강아지는 하루 20시간 하늘을 납니다(?)"<br/>
+                  <span style="font-size:12px;">※ 검색 결과를 그대로 믿어도 될까요?</span>
+                </div>
+              </div>
+
+              <div class="pixel-notebook">
+                <div class="pixel-window-bar">
+                  <span>📓 내 학습 노트</span>
+                  <span>${Math.min(2, q.part1Picked.length)}/2</span>
+                </div>
+                <div class="notebook-slot ${picked1 ? 'is-filled' : ''}">
+                  <span>${picked1 ? '✓ 선생님·책으로 사실 확인 완료!' : '1. 사실 확인 도구 칸 (비어 있음)'}</span>
+                </div>
+                <div class="notebook-slot ${picked2 ? 'is-filled' : ''}">
+                  <span>${picked2 ? '✓ 베끼지 않고 내 생각 정리 완료!' : '2. 내 생각 정리 칸 (비어 있음)'}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="quiz-options-col">${p1Html}</div>
+          </div>
+
+          <div class="quiz-section">
+            <div class="quiz-section-label">
+              <span>${escapeHtml(quiz.part2Label)}</span>
+              <span class="quiz-count-chip ${q.part2Solved ? 'is-done' : ''}">${q.part2Solved ? '스위치 완료' : '0/1'}</span>
+            </div>
+            <div class="divot-mode-console">
+              <div class="divot-mode-screen ${q.part2Solved ? 'is-focus' : ''}">
+                <span>${q.part2Solved ? '📚 디벗 상태: 학습 집중 모드 ON!' : '🎮 디벗 상태: 오락(게임) 유혹 깜빡이는 중!'}</span>
+                <span>${q.part2Solved ? '✓ 규칙 지킴' : '주의'}</span>
+              </div>
+              <div class="quiz-options-grid">${p2Html}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      /* ---- 2. 합목적성: 칠판 목표 + 시각적 가방 + 2x2 디벗 앱 타일 ---- */
+      if (quiz.type === "purposefulness") {
+        const itemsHtml = quiz.items.map((item) => {
+          const inBag = q.bag.includes(item.id);
+          const isWrong = wrongKey === `bag:${item.id}`;
+          return `
+            <button
+              type="button"
+              class="app-tile-btn ${inBag ? 'is-solved' : ''} ${isWrong ? 'is-wrong-picked' : ''}"
+              data-action="quiz-pick"
+              data-value-id="${value.id}"
+              data-part="bag"
+              data-opt-id="${item.id}"
+              ${inBag ? 'disabled' : ''}
+            >
+              <span class="app-tile-icon" aria-hidden="true">${getMissionPixelIcon(item.id)}</span>
+              <span class="app-tile-text">${escapeHtml(item.text)}</span>
+              <span class="quiz-status-pill">${inBag ? '가방 속 ✓' : '담기'}</span>
+            </button>
+          `;
+        }).join("");
+
+        const pocketsHtml = [0, 1].map((idx) => {
+          const pickedId = q.bag[idx];
+          const found = quiz.items.find((it) => it.id === pickedId);
+          return `<div class="backpack-pocket ${found ? 'is-filled' : ''}">${found ? `✓ 목표 행동 ${idx + 1}` : `빈 주머니 ${idx + 1}`}</div>`;
+        }).join("");
+
+        return `
+          <div class="quiz-section">
+            <div class="quiz-section-label">
+              <span>${escapeHtml(quiz.instruction)}</span>
+              <span class="quiz-count-chip ${q.bag.length >= 2 ? 'is-done' : ''}">${q.bag.length}/2 담김</span>
+            </div>
+
+            <div class="purpose-stage">
+              <div class="pixel-chalkboard">
+                <span class="chalkboard-kicker">🎯 오늘의 수업 목표</span>
+                <div class="chalkboard-goal">우리 동네 동물·장소<br/>자료 조사하고 정리하기!</div>
+              </div>
+              <div class="pixel-backpack-panel">
+                <svg width="52" height="52" viewBox="0 0 14 14" shape-rendering="crispEdges" aria-hidden="true">
+                  <rect x="4" y="1" width="6" height="2" fill="#EC4899"/>
+                  <rect x="5" y="2" width="4" height="1" fill="#FFFBEB"/>
+                  <rect x="2" y="3" width="10" height="9" fill="#EC4899"/>
+                  <rect x="3" y="4" width="8" height="7" fill="#F472B6"/>
+                  <rect x="4" y="7" width="6" height="4" fill="#FEF08A"/>
+                  <rect x="6" y="8" width="2" height="1" fill="#2A2246"/>
+                </svg>
+                <div style="font-family:var(--font-display); font-size:15px;">수업 목표 가방</div>
+                <div class="backpack-pockets">${pocketsHtml}</div>
+              </div>
+            </div>
+
+            <div class="app-tile-grid">${itemsHtml}</div>
+          </div>
+        `;
+      }
+
+      /* ---- 3. 포용성: 모둠 교실 책상 장면 + 모둠 게시판 창 + 하트 미터 ---- */
+      if (quiz.type === "inclusivity") {
+        const heartCount = (q.part1Solved ? 1 : 0) + (q.part2Solved ? 1 : 0);
+        const p1Html = quiz.part1Options.map((opt) => {
+          const solved = q.part1Solved && opt.correct;
+          const isWrong = wrongKey === `p1:${opt.id}`;
+          return `
+            <button
+              type="button"
+              class="quiz-choice-btn ${solved ? 'is-solved' : ''} ${isWrong ? 'is-wrong-picked' : ''}"
+              data-action="quiz-pick"
+              data-value-id="${value.id}"
+              data-part="part1"
+              data-opt-id="${opt.id}"
+              ${q.part1Solved ? 'disabled' : ''}
+            >
+              <span>${escapeHtml(opt.text)}</span>
+              <span class="quiz-status-pill">${solved ? '도움 완료 ✓' : '선택'}</span>
+            </button>
+          `;
+        }).join("");
+
+        const fixedText = quiz.part2Options.find((o) => o.correct)?.text || "";
+        const p2Html = quiz.part2Options.map((opt) => {
+          const solved = q.part2Solved && opt.correct;
+          const isWrong = wrongKey === `p2:${opt.id}`;
+          return `
+            <button
+              type="button"
+              class="quiz-choice-btn ${solved ? 'is-solved' : ''} ${isWrong ? 'is-wrong-picked' : ''}"
+              data-action="quiz-pick"
+              data-value-id="${value.id}"
+              data-part="part2"
+              data-opt-id="${opt.id}"
+              ${q.part2Solved ? 'disabled' : ''}
+            >
+              <span>${escapeHtml(opt.text)}</span>
+              <span class="quiz-status-pill">${solved ? '교체 완료 ★' : '고치기'}</span>
+            </button>
+          `;
+        }).join("");
+
+        return `
+          <div class="heart-meter-bar">
+            <span>💖 우리 모둠 협력·존중 하트</span>
+            <span>${heartCount >= 1 ? '♥' : '♡'} ${heartCount >= 2 ? '♥' : '♡'} (${heartCount}/2)</span>
+          </div>
+
+          <div class="quiz-section">
+            <div class="quiz-section-label">
+              <span>${escapeHtml(quiz.part1Label)}</span>
+              <span class="quiz-count-chip ${q.part1Solved ? 'is-done' : ''}">${q.part1Solved ? '협력 완료' : '0/1'}</span>
+            </div>
+
+            <div class="classroom-scene-card">
+              <svg width="72" height="54" viewBox="0 0 18 14" shape-rendering="crispEdges" aria-hidden="true">
+                <rect x="2" y="2" width="4" height="4" fill="#FCD34D"/>
+                <rect x="1" y="6" width="6" height="4" fill="#34D399"/>
+                <rect x="11" y="2" width="4" height="4" fill="#FCA5A5"/>
+                <rect x="10" y="6" width="6" height="4" fill="#60A5FA"/>
+                <rect x="1" y="10" width="16" height="3" fill="#B45309"/>
+                <rect x="7" y="7" width="4" height="3" fill="#E5E7EB"/>
+                ${q.part1Solved ? `<rect x="8" y="1" width="2" height="2" fill="#EC4899"/>` : `<rect x="14" y="0" width="2" height="2" fill="#EF4444"/>`}
+              </svg>
+              <div class="classroom-scene-bubble">
+                ${q.part1Solved
+                  ? '😊 짝꿍: "고마워! 네가 알려 주니까 나도 디벗으로 같이 할 수 있어!"'
+                  : '😥 짝꿍: "어... 디벗 화면이 멈췄나? 어디를 눌러야 하지..."'}
+              </div>
+            </div>
+
+            <div class="quiz-options-grid">${p1Html}</div>
+          </div>
+
+          <div class="quiz-section">
+            <div class="quiz-section-label">
+              <span>${escapeHtml(quiz.part2Label)}</span>
+              <span class="quiz-count-chip ${q.part2Solved ? 'is-done' : ''}">${q.part2Solved ? '존중 회복!' : '0/1'}</span>
+            </div>
+            <div class="board-scene-card">
+              <div class="pixel-window-bar">
+                <span>💻 모둠 온라인 게시판</span>
+                <span>${q.part2Solved ? '따뜻한 교실' : '수리가 필요해요'}</span>
+              </div>
+              <div class="quiz-chat-bubble ${q.part2Solved ? 'is-fixed' : ''}">
+                ${q.part2Solved ? `💚 고친 말풍선: "${escapeHtml(fixedText)}"` : `💢 올라온 말풍선: "${escapeHtml(quiz.badBubble)}"`}
+              </div>
+              <div class="quiz-options-grid">${p2Html}</div>
+            </div>
+          </div>
+        `;
+      }
+
+      /* ---- 4. 안전성: 보안관 3단 방어 ---- */
+      if (quiz.type === "safety") {
+        const threatsHtml = quiz.threats.map((th, idx) => {
+          const defended = q.solvedIds.includes(th.id);
+          const btnsHtml = th.options.map((opt) => {
+            const picked = defended && opt.correct;
+            const isWrong = wrongKey === `${th.id}:${opt.id}`;
+            return `
+              <button
+                type="button"
+                class="quiz-choice-btn ${picked ? 'is-solved' : ''} ${isWrong ? 'is-wrong-picked' : ''}"
+                data-action="quiz-pick"
+                data-value-id="${value.id}"
+                data-part="${th.id}"
+                data-opt-id="${opt.id}"
+                ${defended ? 'disabled' : ''}
+              >
+                <span>${escapeHtml(opt.text)}</span>
+                <span class="quiz-status-pill">${picked ? '방어 완료 ✓' : '실행'}</span>
+              </button>
+            `;
+          }).join("");
+
+          return `
+            <div class="quiz-threat-card ${defended ? 'is-defended' : ''}">
+              <div class="quiz-threat-head">
+                <span class="quiz-threat-tag">위험 ${idx + 1} · ${escapeHtml(th.tag)}</span>
+                <span class="quiz-count-chip ${defended ? 'is-done' : ''}">${defended ? '안전하게 막았어요!' : '대처가 필요해요'}</span>
+              </div>
+              <div class="quiz-threat-body">
+                <span class="quiz-choice-ico" aria-hidden="true">${getMissionPixelIcon(th.id)}</span>
+                <p class="quiz-threat-prompt">${escapeHtml(th.prompt)}</p>
+              </div>
+              <div class="quiz-options-grid">${btnsHtml}</div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="quiz-section">
+            <div class="quiz-section-label">
+              <span>위험 3가지를 모두 안전하게 막아 주세요!</span>
+              <span class="quiz-count-chip ${q.solvedIds.length >= 3 ? 'is-done' : ''}">${q.solvedIds.length}/3 방어</span>
+            </div>
+            ${threatsHtml}
+          </div>
+        `;
+      }
+
+      /* ---- 5. 투명성: 선생님 허락 도장판 + 줄노트 보고서 스티커 붙이기 ---- */
+      if (quiz.type === "transparency") {
+        const p1Html = quiz.part1Options.map((opt) => {
+          const solved = q.part1Solved && opt.correct;
+          const isWrong = wrongKey === `p1:${opt.id}`;
+          return `
+            <button
+              type="button"
+              class="quiz-choice-btn ${solved ? 'is-solved' : ''} ${isWrong ? 'is-wrong-picked' : ''}"
+              data-action="quiz-pick"
+              data-value-id="${value.id}"
+              data-part="part1"
+              data-opt-id="${opt.id}"
+              ${q.part1Solved ? 'disabled' : ''}
+            >
+              <span>${escapeHtml(opt.text)}</span>
+              <span class="quiz-status-pill">${solved ? '확인 완료 ✓' : '도장 찍기'}</span>
+            </button>
+          `;
+        }).join("");
+
+        const docsHtml = quiz.paragraphs.map((para, idx) => {
+          const taggedId = q.tags[para.id];
+          const tagged = Boolean(taggedId);
+          const stickerClass = taggedId === "source" ? "is-source" : taggedId === "mine" ? "is-mine" : "";
+          const stickerText = taggedId === "source" ? "📌 자료·에듀테크 출처" : taggedId === "mine" ? "✏️ 내가 스스로 생각한 글" : "스티커 붙이는 곳";
+
+          const btnsHtml = para.options.map((opt) => {
+            const picked = tagged && opt.correct;
+            const isWrong = wrongKey === `${para.id}:${opt.id}`;
+            return `
+              <button
+                type="button"
+                class="quiz-choice-btn ${picked ? 'is-solved' : ''} ${isWrong ? 'is-wrong-picked' : ''}"
+                data-action="quiz-pick"
+                data-value-id="${value.id}"
+                data-part="${para.id}"
+                data-opt-id="${opt.id}"
+                ${tagged ? 'disabled' : ''}
+              >
+                <span>${escapeHtml(opt.label)}</span>
+                <span class="quiz-status-pill">${picked ? '붙임 ✓' : '붙이기'}</span>
+              </button>
+            `;
+          }).join("");
+
+          return `
+            <div class="quiz-doc-card ${tagged ? 'is-tagged' : ''}">
+              <div class="quiz-threat-head">
+                <span class="quiz-threat-tag">보고서 문단 ${idx + 1}</span>
+                <span class="sticker-badge-preview ${stickerClass}">${stickerText}</span>
+              </div>
+              <p class="quiz-threat-prompt">"${escapeHtml(para.text)}"</p>
+              <div class="quiz-options-grid">${btnsHtml}</div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <div class="quiz-section">
+            <div class="quiz-section-label">
+              <span>${escapeHtml(quiz.part1Label)}</span>
+              <span class="quiz-count-chip ${q.part1Solved ? 'is-done' : ''}">${q.part1Solved ? '확인 완료' : '0/1'}</span>
+            </div>
+            <div class="notice-board-card">
+              <div>
+                <div style="font-family:var(--font-display); font-size:17px; color:var(--ink);">📋 선생님의 디벗·에듀테크 활용 안내</div>
+                <div style="font-size:14px; font-weight:600; color:var(--ink-soft);">오늘 수업에서 써도 되는 범위만 정직하게 활용해요!</div>
+              </div>
+              <div class="notice-stamp-slot ${q.part1Solved ? 'is-stamped' : ''}">
+                ${q.part1Solved ? '★ 허용 범위 확인 완료!' : '확인 도장 대기'}
+              </div>
+            </div>
+            <div class="quiz-options-grid">${p1Html}</div>
+          </div>
+
+          <div class="quiz-section">
+            <div class="quiz-section-label">
+              <span>${escapeHtml(quiz.part2Label)}</span>
+              <span class="quiz-count-chip ${(q.tags.p1 && q.tags.p2) ? 'is-done' : ''}">${(q.tags.p1 ? 1 : 0) + (q.tags.p2 ? 1 : 0)}/2 문단</span>
+            </div>
+            <div class="report-paper-card">
+              <div class="report-paper-header">
+                <span>📄 우리 모둠 개미 관찰 보고서</span>
+                <span style="font-size:13px; color:var(--ink-soft);">제출 전 출처 표시</span>
+              </div>
+              ${docsHtml}
+            </div>
+          </div>
+        `;
+      }
+
+      return "";
+    }
+
+    function renderQuizStep(value, stepIndex, steps) {
+      const quiz = value.quiz;
+      const earned = Boolean(state.earnedBadges[value.id]);
+      const solved = isQuizSolved(value.id);
+      const gaugePct = earned ? 100 : getQuizGaugePct(value, stepIndex, steps);
+      const startGaugePct = state.prevGaugePct !== undefined ? state.prevGaugePct : gaugePct;
+      const hintObj = state.quizHint[value.id];
+      const hasPrev = stepIndex > 0;
+      const hasNextStep = stepIndex < steps.length - 1;
+
+      return `
+        <section class="game-card flow-card">
+          <div class="flow-top-row">
+            <button
+              type="button"
+              class="btn-game btn-secondary btn-sm"
+              data-action="${hasPrev ? 'prev-value-step' : 'go-roadmap'}"
+            >
+              ${hasPrev ? '← 4컷 만화 다시 보기' : '← 로드맵으로'}
+            </button>
+            ${renderStepTrail(value, stepIndex)}
+          </div>
+
+          <div class="value-mission-banner" data-target-pct="${gaugePct}" style="--val-color:${value.color}; --val-tint:${value.tintBg}; --gauge-pct:${startGaugePct}%;">
+            <svg class="mission-sparkle mission-sparkle-tr" width="18" height="18" viewBox="0 0 9 9" shape-rendering="crispEdges" fill="${value.color}" aria-hidden="true">
+              <rect x="4" y="0" width="1" height="9" /><rect x="0" y="4" width="9" height="1" /><rect x="3" y="3" width="3" height="3" />
+            </svg>
+            <svg class="mission-sparkle mission-sparkle-bl" width="14" height="14" viewBox="0 0 9 9" shape-rendering="crispEdges" fill="#FBBF24" aria-hidden="true">
+              <rect x="4" y="0" width="1" height="9" /><rect x="0" y="4" width="9" height="1" /><rect x="3" y="3" width="3" height="3" />
+            </svg>
+
+            <div class="mission-top">
+              <div class="value-hero-badge">
+                ${buildGaugeBadgeHtml(value, startGaugePct, false, 13)}
+              </div>
+              <div class="value-hero-meta">
+                <div class="value-hero-kicker">${value.order}번째 핵심 가치 · 상황 미션</div>
+                <div class="value-hero-title-row">
+                  <h1 class="value-hero-title">${escapeHtml(quiz ? quiz.title : value.name)}</h1>
+                  <span class="mission-gauge-text">${solved ? '미션 해결!' : '미션 도전 중'}</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="quiz-situation-box">
+              <div class="quiz-situation-head">
+                <span class="quiz-situation-tag">교실 상황</span>
+                <span class="quiz-source-note">${escapeHtml(quiz ? quiz.source : '')}</span>
+              </div>
+              <p class="quiz-situation-text">${escapeHtml(quiz ? quiz.situation : '')}</p>
+            </div>
+
+            <div class="mission-progress-track" aria-hidden="true">
+              <div class="mission-progress-fill"></div>
+            </div>
+          </div>
+
+          ${hintObj && hintObj.msg ? `
+            <div class="quiz-hint-box" role="alert">
+              <span class="quiz-hint-badge">다시 생각해 봐요!</span>
+              <span>${escapeHtml(hintObj.msg)}</span>
+            </div>
+          ` : ''}
+
+          ${solved ? `
+            <div class="quiz-clear-box">
+              <span>★ 미션 성공! 이제 배운 내용을 바탕으로 약속을 다짐해 봐요.</span>
+              <button type="button" class="btn-game btn-gold btn-sm" data-action="next-value-step">
+                ${hasNextStep ? '약속 다짐하러 가기 →' : '배지 받기 ★'}
+              </button>
+            </div>
+          ` : ''}
+
+          ${renderQuizBody(value)}
+
+          <div class="flow-actions">
+            <button type="button" class="btn-game btn-secondary" data-action="go-roadmap">
+              로드맵으로
+            </button>
+            ${solved ? `
+              <button type="button" class="btn-game btn-gold" data-action="next-value-step">
+                ${hasNextStep ? '약속 다짐하러 가기 →' : (earned ? '배지 축하 화면 보기 ★' : '배지 받기 ★')}
+              </button>
+            ` : ''}
+          </div>
+        </section>
+      `;
+    }
+
+    /* =========================================================================
+     *  화면 5: 배지 획득 축하 화면 + 꽃가루 + 아래에서부터 게이지 차오르며 통통 튀는 효과
+     * ========================================================================= */
+    function triggerConfetti() {
+      const layer = document.getElementById("confetti-layer");
+      if (!layer) return;
+      layer.innerHTML = "";
+
+      const colors = ["#FBBF24", "#EC4899", "#8B5CF6", "#10B981", "#38BDF8", "#F472B6"];
+      const count = 42;
+      for (let i = 0; i < count; i++) {
+        const piece = document.createElement("div");
+        piece.className = "confetti-piece";
+        piece.style.left = `${Math.random() * 100}%`;
+        piece.style.top = `${-10 - Math.random() * 20}px`;
+        piece.style.backgroundColor = colors[i % colors.length];
+        piece.style.setProperty("--dx", `${(Math.random() - 0.5) * 220}px`);
+        piece.style.setProperty("--rot", `${360 + Math.random() * 540}deg`);
+        piece.style.setProperty("--dur", `${1.7 + Math.random() * 1.1}s`);
+        piece.style.animationDelay = `${Math.random() * 0.35}s`;
+        layer.appendChild(piece);
+      }
+      setTimeout(() => {
+        if (layer) layer.innerHTML = "";
+      }, 3200);
+    }
+
+    function renderRewardScreen() {
+      const value = getValueById(state.lastEarnedValueId || state.activeValueId);
+      const earnedCount = getEarnedCount();
+      const total = APP_CONFIG.values.length;
+      const allDone = areAllBadgesEarned();
+
+      return `
+        ${renderTopBar()}
+        <main class="stage">
+          <section class="game-card reward-card">
+            <div class="reward-stage">
+              <div class="reward-glow" aria-hidden="true"></div>
+              <div class="reward-badge-box">
+                ${buildGaugeBadgeHtml(value, 100, true, 20)}
+              </div>
+            </div>
+
+            <h1 class="reward-title">「${escapeHtml(value.name)}」 배지 획득!</h1>
+            <p class="reward-desc">
+              ${allDone
+                ? `축하해요! 5개 핵심 가치 배지를 모두 모았어요. 이제 나만의 인증서를 만들 수 있어요!`
+                : `지금까지 ${earnedCount}/${total}개 배지를 모았어요. 로드맵에서 다음 가치도 도전해 보세요!`}
+            </p>
+
+            <div class="cert-actions">
+              <button type="button" class="btn-game btn-secondary" data-action="go-roadmap">
+                로드맵으로 돌아가기
+              </button>
+              ${allDone ? `
+                <button type="button" class="btn-game btn-gold" data-action="open-cert-form">
+                  인증서 만들러 가기 ★
+                </button>
+              ` : ''}
+            </div>
+          </section>
+        </main>
+      `;
+    }
+
+    /* =========================================================================
+     *  화면 6: 학년·반·번호·이름 입력 & 손글씨 서명 패드
+     * ========================================================================= */
+    function renderCertFormScreen() {
+      return `
+        ${renderTopBar()}
+        <main class="stage">
+          <section class="game-card form-card">
+            <div class="flow-top-row">
+              <button type="button" class="btn-game btn-secondary btn-sm" data-action="go-roadmap">
+                ← 로드맵으로
+              </button>
+              <div class="step-trail">
+                <span class="step-trail-item is-active" style="--active-color:#EC4899;">1. 정보 입력·서명</span>
+                <span aria-hidden="true">→</span>
+                <span class="step-trail-item">2. 세로 인증서 저장</span>
+              </div>
+            </div>
+
+            <h1 class="value-hero-title" style="margin-bottom:6px;">약속 다짐서 이름 쓰기 및 서명</h1>
+            <p class="start-subtitle" style="margin-bottom:20px;">
+              오늘 내가 다짐한 모든 약속 아래에 들어갈 학년·반·번호·이름을 적고 직접 서명해 주세요.
+            </p>
+
+            ${state.formError ? `<div class="form-error" role="alert">${escapeHtml(state.formError)}</div>` : ''}
+
+            <div class="form-grid">
+              <div class="field-group">
+                <label class="field-label" for="input-grade">학년</label>
+                <input id="input-grade" class="field-input" type="text" inputmode="numeric" maxlength="2" placeholder="예: 4" value="${escapeHtml(state.student.grade)}" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="input-class">반</label>
+                <input id="input-class" class="field-input" type="text" inputmode="numeric" maxlength="2" placeholder="예: 2" value="${escapeHtml(state.student.classNum)}" />
+              </div>
+              <div class="field-group">
+                <label class="field-label" for="input-number">번호</label>
+                <input id="input-number" class="field-input" type="text" inputmode="numeric" maxlength="3" placeholder="예: 15" value="${escapeHtml(state.student.number)}" />
+              </div>
+            </div>
+
+            <div class="field-group">
+              <label class="field-label" for="input-name">이름</label>
+              <input id="input-name" class="field-input" type="text" maxlength="20" placeholder="이름을 입력하세요" value="${escapeHtml(state.student.name)}" />
+            </div>
+
+            <div class="signature-wrap">
+              <div class="signature-header">
+                <label class="field-label" for="signature-canvas">손글씨 서명</label>
+                <button type="button" class="btn-game btn-secondary btn-sm" data-action="clear-signature">
+                  서명 지우기
+                </button>
+              </div>
+              <div class="signature-pad-box">
+                <canvas id="signature-canvas" class="signature-canvas" aria-label="손글씨 서명 영역"></canvas>
+                <div id="signature-hint" class="signature-hint" style="display:${state.student.signatureDataUrl ? 'none' : 'flex'}">
+                  여기에 손가락이나 마우스로 서명해 주세요
+                </div>
+              </div>
+            </div>
+
+            <div class="flow-actions">
+              <button type="button" class="btn-game btn-secondary" data-action="go-roadmap">
+                로드맵으로
+              </button>
+              <button type="button" class="btn-game btn-pink" data-action="submit-cert-form">
+                나의 약속 다짐서 만들기
+              </button>
+            </div>
+          </section>
+        </main>
+      `;
+    }
+
+    let sigPadHasStroke = false;
+
+    function initSignaturePad() {
+      const canvas = document.getElementById("signature-canvas");
+      const hint = document.getElementById("signature-hint");
+      if (!canvas) return;
+
+      const rect = canvas.parentElement.getBoundingClientRect();
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      canvas.width = Math.max(300, Math.floor(rect.width * dpr));
+      canvas.height = Math.max(150, Math.floor(rect.height * dpr));
+
+      const ctx = canvas.getContext("2d");
+      ctx.scale(dpr, dpr);
+      ctx.lineCap = "round";
+      ctx.lineJoin = "round";
+      ctx.lineWidth = 3.2;
+      ctx.strokeStyle = "#2A2246";
+
+      sigPadHasStroke = Boolean(state.student.signatureDataUrl);
+
+      if (state.student.signatureDataUrl) {
+        const prevImg = new Image();
+        prevImg.onload = () => {
+          ctx.drawImage(prevImg, 0, 0, rect.width, rect.height);
+        };
+        prevImg.src = state.student.signatureDataUrl;
+      }
+
+      let drawing = false;
+
+      function getPos(e) {
+        const r = canvas.getBoundingClientRect();
+        return {
+          x: e.clientX - r.left,
+          y: e.clientY - r.top
+        };
+      }
+
+      canvas.addEventListener("pointerdown", (e) => {
+        drawing = true;
+        canvas.setPointerCapture(e.pointerId);
+        const pos = getPos(e);
+        ctx.beginPath();
+        ctx.moveTo(pos.x, pos.y);
+        sigPadHasStroke = true;
+        if (hint) hint.style.display = "none";
+      });
+
+      canvas.addEventListener("pointermove", (e) => {
+        if (!drawing) return;
+        const pos = getPos(e);
+        ctx.lineTo(pos.x, pos.y);
+        ctx.stroke();
+      });
+
+      function stopDrawing() {
+        if (!drawing) return;
+        drawing = false;
+        ctx.closePath();
+        state.student.signatureDataUrl = canvas.toDataURL("image/png");
+      }
+
+      canvas.addEventListener("pointerup", stopDrawing);
+      canvas.addEventListener("pointercancel", stopDrawing);
+    }
+
+    /* =========================================================================
+     *  화면 7: 전체 약속 수록 다짐 인증서 보기 & PNG 이미지 저장
+     * ========================================================================= */
+    function getFormattedToday() {
+      const now = new Date();
+      return `${now.getFullYear()}년 ${now.getMonth() + 1}월 ${now.getDate()}일`;
+    }
+
+    function renderCertViewScreen() {
+      const { grade, classNum, number, name, signatureDataUrl } = state.student;
+      const recipientText = `${grade}학년 ${classNum}반 ${number}번   이름: ${name}`;
+      const todayStr = getFormattedToday();
+
+      const badgesHtml = APP_CONFIG.values.map((v) => `
+        <div class="cert-badge-item">
+          <div class="cert-badge-circle">
+            ${buildBadgeHtml(v, true, "", 10)}
+          </div>
+          <span class="cert-badge-label">${escapeHtml(v.name)}</span>
+        </div>
+      `).join("");
+
+      const promiseGroupsHtml = APP_CONFIG.values.map((v) => {
+        const itemsHtml = v.promises.map((p) => `
+          <li>
+            <span class="cert-check-mark" aria-hidden="true">✓</span>
+            <span>${escapeHtml(p)}</span>
+          </li>
+        `).join("");
+        return `
+          <div class="cert-value-group" style="--val-color:${v.color}; --val-tint:${v.tintBg};">
+            <div class="cert-value-head">
+              <span class="cert-value-num">${v.order}</span>
+              <span>${escapeHtml(v.name)}</span>
+            </div>
+            <ul class="cert-value-items">${itemsHtml}</ul>
+          </div>
+        `;
+      }).join("");
+
+      return `
+        ${renderTopBar()}
+        <main class="stage">
+          <div class="cert-screen-wrap">
+            <article class="cert-paper" aria-label="AI·에듀테크 활용 약속 다짐서 미리보기">
+              <div class="cert-inner-frame">
+                <span class="cert-corner-star tl" aria-hidden="true"></span>
+                <span class="cert-corner-star tr" aria-hidden="true"></span>
+                <span class="cert-corner-star bl" aria-hidden="true"></span>
+                <span class="cert-corner-star br" aria-hidden="true"></span>
+
+                <div class="cert-top-emblem">
+                  <div class="cert-logo-circle">
+                    ${buildLogoHtml("", 12)}
+                  </div>
+                  <div class="cert-school">${escapeHtml(APP_CONFIG.schoolName)}</div>
+                  <h1 class="cert-heading">${escapeHtml(APP_CONFIG.pledgeTitle)} 다짐서</h1>
+                  <div class="cert-badges-row">
+                    ${badgesHtml}
+                  </div>
+                </div>
+
+                <div class="cert-promises-section">
+                  <div class="cert-promises-title">오늘 내가 다짐한 5대 핵심 가치 약속</div>
+                  <div class="cert-promises-list">
+                    ${promiseGroupsHtml}
+                  </div>
+                </div>
+
+                <p class="cert-pledge-declare">
+                  저는 위 약속을 지키며 AI와 에듀테크를<br/>올바르고 책임감 있게 활용할 것을 다짐합니다.
+                </p>
+
+                <div class="cert-footer-block">
+                  <div class="cert-date">${escapeHtml(todayStr)}</div>
+                  <div class="cert-bottom-identity">
+                    <div class="cert-recipient-bottom">${escapeHtml(recipientText)}</div>
+                    <div class="cert-sign-row">
+                      <span class="cert-sign-label">서명</span>
+                      <div class="cert-sign-box">
+                        ${signatureDataUrl ? `<img class="cert-sign-img" src="${signatureDataUrl}" alt="학생 손글씨 서명" />` : ''}
+                      </div>
+                    </div>
+                  </div>
+                  <div class="cert-footer-school">${escapeHtml(APP_CONFIG.schoolName)}</div>
+                </div>
+              </div>
+            </article>
+
+            <div class="cert-actions">
+              <button type="button" class="btn-game btn-secondary" data-action="open-cert-form">
+                이름·서명 다시 쓰기
+              </button>
+              <button type="button" class="btn-game btn-gold" data-action="download-cert-png">
+                PNG 이미지로 저장하기
+              </button>
+            </div>
+          </div>
+        </main>
+      `;
+    }
+
+    /* =========================================================================
+     *  HTML5 Canvas 기반 고해상도 세로 상장형 인증서 PNG 생성기 (외부 라이브러리 불필요)
+     * ========================================================================= */
+    function loadImageSafe(src) {
+      return new Promise((resolve) => {
+        if (!src || state.imageStatus[src] !== "loaded") {
+          resolve(null);
+          return;
+        }
+        const img = new Image();
+        img.onload = () => resolve(img);
+        img.onerror = () => resolve(null);
+        img.src = src;
+      });
+    }
+
+    function drawRoundRect(ctx, x, y, w, h, r) {
+      ctx.beginPath();
+      ctx.moveTo(x + r, y);
+      ctx.arcTo(x + w, y, x + w, y + h, r);
+      ctx.arcTo(x + w, y + h, x, y + h, r);
+      ctx.arcTo(x, y + h, x, y, r);
+      ctx.arcTo(x, y, x + w, y, r);
+      ctx.closePath();
+    }
+
+    function getWrappedLines(ctx, text, maxWidth) {
+      const chars = String(text || "").split("");
+      const lines = [];
+      let line = "";
+      for (let i = 0; i < chars.length; i++) {
+        const testLine = line + chars[i];
+        if (ctx.measureText(testLine).width > maxWidth && i > 0) {
+          lines.push(line);
+          line = chars[i];
+        } else {
+          line = testLine;
+        }
+      }
+      if (line) lines.push(line);
+      return lines;
+    }
+
+    async function renderCertificateCanvas(allowExternalImages) {
+      if (document.fonts && document.fonts.ready) {
+        try { await document.fonts.ready; } catch (_) {}
+      }
+
+      const W = 1200;
+      const measureCanvas = document.createElement("canvas");
+      const mCtx = measureCanvas.getContext("2d");
+
+      // 5대 가치별 약속 줄바꿈 사전 계산 (동적 세로 길이로 잘림 방지)
+      const boxLeft = 112;
+      const boxWidth = W - boxLeft * 2;
+      const promiseMaxWidth = boxWidth - 96;
+      const promiseFont = '600 24px "Noto Sans KR", "Apple SD Gothic Neo", sans-serif';
+      const lineH = 36;
+
+      mCtx.font = promiseFont;
+      const groupLayouts = APP_CONFIG.values.map((v) => {
+        const wrappedPromises = v.promises.map((p) => getWrappedLines(mCtx, p, promiseMaxWidth));
+        const totalLines = wrappedPromises.reduce((sum, arr) => sum + arr.length, 0);
+        const boxHeight = 64 + totalLines * lineH + (v.promises.length - 1) * 10 + 18;
+        return { value: v, wrappedPromises, boxHeight };
+      });
+
+      const groupsStartY = 585;
+      const groupGap = 18;
+      const groupsTotalH = groupLayouts.reduce((sum, g) => sum + g.boxHeight, 0) + (groupLayouts.length - 1) * groupGap;
+      const declareY = groupsStartY + groupsTotalH + 26;
+      const declareH = 126;
+      const footerTopY = declareY + declareH + 34;
+      const H = footerTopY + 335;
+
+      const canvas = document.createElement("canvas");
+      canvas.width = W;
+      canvas.height = H;
+      const ctx = canvas.getContext("2d");
+
+      // 배경 그라디언트
+      const bgGrad = ctx.createLinearGradient(0, 0, 0, H);
+      bgGrad.addColorStop(0, "#FFFDF7");
+      bgGrad.addColorStop(1, "#F7F2FF");
+      ctx.fillStyle = bgGrad;
+      ctx.fillRect(0, 0, W, H);
+
+      // 바깥 남보라 픽셀 프레임
+      ctx.fillStyle = "#FFFFFF";
+      ctx.fillRect(36, 36, W - 72, H - 72);
+      ctx.lineWidth = 10;
+      ctx.strokeStyle = "#2A2246";
+      ctx.strokeRect(36, 36, W - 72, H - 72);
+
+      // 안쪽 골드 상장 테두리
+      ctx.lineWidth = 6;
+      ctx.strokeStyle = "#D97706";
+      ctx.strokeRect(64, 64, W - 128, H - 128);
+
+      // 코너 픽셀 별 장식
+      const stars = [[82, 82], [W - 104, 82], [82, H - 104], [W - 104, H - 104]];
+      stars.forEach(([sx, sy]) => {
+        ctx.fillStyle = "#FBBF24";
+        ctx.fillRect(sx, sy, 22, 22);
+        ctx.lineWidth = 3;
+        ctx.strokeStyle = "#2A2246";
+        ctx.strokeRect(sx, sy, 22, 22);
+      });
+
+      // 교표
+      const logoImg = allowExternalImages ? await loadImageSafe(APP_CONFIG.logoPath) : null;
+      const logoCx = W / 2;
+      const logoCy = 152;
+      const logoR = 52;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(logoCx, logoCy, logoR, 0, Math.PI * 2);
+      ctx.clip();
+      if (logoImg) {
+        ctx.drawImage(logoImg, logoCx - logoR, logoCy - logoR, logoR * 2, logoR * 2);
+      } else {
+        ctx.fillStyle = "#E5E7EB";
+        ctx.fillRect(logoCx - logoR, logoCy - logoR, logoR * 2, logoR * 2);
+        ctx.fillStyle = "#4B5563";
+        ctx.font = 'bold 24px "Noto Sans KR", "Apple SD Gothic Neo", sans-serif';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        const shortSchool = APP_CONFIG.schoolName.replace("초등학교", "").slice(0, 4) || "교표";
+        ctx.fillText(shortSchool, logoCx, logoCy);
+      }
+      ctx.restore();
+      ctx.beginPath();
+      ctx.arc(logoCx, logoCy, logoR, 0, Math.PI * 2);
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = "#2A2246";
+      ctx.stroke();
+
+      // 학교명 및 다짐서 제목
+      ctx.textAlign = "center";
+      ctx.textBaseline = "alphabetic";
+      ctx.fillStyle = "#534A75";
+      ctx.font = '800 28px "Noto Sans KR", "Apple SD Gothic Neo", sans-serif';
+      ctx.fillText(APP_CONFIG.schoolName, W / 2, 244);
+
+      ctx.fillStyle = "#2A2246";
+      ctx.font = '700 54px "Jua", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif';
+      ctx.fillText(`${APP_CONFIG.pledgeTitle} 다짐서`, W / 2, 314);
+
+      // 상단 배지 5개
+      const badgeImages = allowExternalImages
+        ? await Promise.all(APP_CONFIG.values.map((v) => loadImageSafe(v.badgePath)))
+        : APP_CONFIG.values.map(() => null);
+
+      const startX = 240;
+      const gapX = 180;
+      const badgeCy = 392;
+      const badgeR = 46;
+
+      APP_CONFIG.values.forEach((v, idx) => {
+        const cx = startX + idx * gapX;
+        const bImg = badgeImages[idx];
+
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(cx, badgeCy, badgeR, 0, Math.PI * 2);
+        ctx.clip();
+        if (bImg) {
+          ctx.drawImage(bImg, cx - badgeR, badgeCy - badgeR, badgeR * 2, badgeR * 2);
+        } else {
+          ctx.fillStyle = v.tintBg;
+          ctx.fillRect(cx - badgeR, badgeCy - badgeR, badgeR * 2, badgeR * 2);
+          ctx.fillStyle = "#2A2246";
+          ctx.font = '800 20px "Noto Sans KR", "Apple SD Gothic Neo", sans-serif';
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.fillText(v.name, cx, badgeCy);
+        }
+        ctx.restore();
+
+        ctx.beginPath();
+        ctx.arc(cx, badgeCy, badgeR, 0, Math.PI * 2);
+        ctx.lineWidth = 4;
+        ctx.strokeStyle = bImg ? "#2A2246" : v.color;
+        ctx.stroke();
+
+        ctx.textAlign = "center";
+        ctx.textBaseline = "alphabetic";
+        ctx.fillStyle = "#2A2246";
+        ctx.font = '700 22px "Noto Sans KR", "Apple SD Gothic Neo", sans-serif';
+        ctx.fillText(v.name, cx, badgeCy + badgeR + 30);
+      });
+
+      // 상단 구분선 + "오늘 내가 다짐한 5대 핵심 가치 약속" 배너
+      ctx.beginPath();
+      ctx.setLineDash([10, 8]);
+      ctx.moveTo(112, 488);
+      ctx.lineTo(W - 112, 488);
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "rgba(42, 34, 70, 0.22)";
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      ctx.fillStyle = "#2A2246";
+      ctx.fillRect(W / 2 - 235 + 4, 514 + 4, 470, 50);
+      ctx.fillStyle = "#FEF3C7";
+      ctx.fillRect(W / 2 - 235, 514, 470, 50);
+      ctx.lineWidth = 3.5;
+      ctx.strokeStyle = "#2A2246";
+      ctx.strokeRect(W / 2 - 235, 514, 470, 50);
+      ctx.fillStyle = "#2A2246";
+      ctx.font = '700 27px "Jua", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif';
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText("오늘 내가 다짐한 5대 핵심 가치 약속", W / 2, 539);
+
+      // 5대 가치별 약속 박스 5개 (15개 약속 전부 출력)
+      let currY = groupsStartY;
+      groupLayouts.forEach(({ value, wrappedPromises, boxHeight }) => {
+        ctx.fillStyle = value.tintBg;
+        ctx.fillRect(boxLeft, currY, boxWidth, boxHeight);
+
+        ctx.lineWidth = 3.5;
+        ctx.strokeStyle = "#2A2246";
+        ctx.strokeRect(boxLeft, currY, boxWidth, boxHeight);
+
+        // 왼쪽 가치 컬러 바
+        ctx.fillStyle = value.color;
+        ctx.fillRect(boxLeft, currY, 12, boxHeight);
+
+        // 가치 번호 배지 + 이름
+        ctx.fillStyle = value.color;
+        ctx.fillRect(boxLeft + 28, currY + 14, 32, 32);
+        ctx.lineWidth = 2.5;
+        ctx.strokeStyle = "#2A2246";
+        ctx.strokeRect(boxLeft + 28, currY + 14, 32, 32);
+
+        ctx.fillStyle = "#FFFFFF";
+        ctx.font = '700 21px "Jua", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif';
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        ctx.fillText(String(value.order), boxLeft + 44, currY + 30);
+
+        ctx.fillStyle = "#2A2246";
+        ctx.font = '700 27px "Jua", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif';
+        ctx.textAlign = "left";
+        ctx.fillText(value.name, boxLeft + 72, currY + 30);
+
+        // 약속 3줄
+        let textY = currY + 72;
+        ctx.textBaseline = "alphabetic";
+        wrappedPromises.forEach((lines) => {
+          ctx.fillStyle = value.color;
+          ctx.font = '900 24px "Noto Sans KR", "Apple SD Gothic Neo", sans-serif';
+          ctx.fillText("✓", boxLeft + 28, textY);
+
+          ctx.fillStyle = "#2A2246";
+          ctx.font = promiseFont;
+          lines.forEach((ln) => {
+            ctx.fillText(ln, boxLeft + 58, textY);
+            textY += lineH;
+          });
+          textY += 10;
+        });
+
+        currY += boxHeight + groupGap;
+      });
+
+      // 핵심 실천 다짐 문구 박스
+      ctx.fillStyle = "#2A2246";
+      ctx.fillRect(boxLeft + 5, declareY + 5, boxWidth, declareH);
+      ctx.fillStyle = "#F5F3FF";
+      ctx.fillRect(boxLeft, declareY, boxWidth, declareH);
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = "#2A2246";
+      ctx.strokeRect(boxLeft, declareY, boxWidth, declareH);
+
+      ctx.fillStyle = "#2A2246";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "alphabetic";
+      ctx.font = '700 32px "Jua", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif';
+      ctx.fillText("저는 위 약속을 지키며 AI와 에듀테크를", W / 2, declareY + 52);
+      ctx.fillText("올바르고 책임감 있게 활용할 것을 다짐합니다.", W / 2, declareY + 98);
+
+      // 하단 구분선
+      ctx.beginPath();
+      ctx.setLineDash([10, 8]);
+      ctx.moveTo(boxLeft, footerTopY);
+      ctx.lineTo(W - boxLeft, footerTopY);
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "rgba(42, 34, 70, 0.25)";
+      ctx.stroke();
+      ctx.setLineDash([]);
+
+      // 날짜
+      ctx.fillStyle = "#534A75";
+      ctx.font = '800 28px "Noto Sans KR", "Apple SD Gothic Neo", sans-serif';
+      ctx.fillText(getFormattedToday(), W / 2, footerTopY + 54);
+
+      // 하단 학년·반·번호·이름 + 손글씨 서명 박스
+      const idBoxY = footerTopY + 86;
+      const idBoxH = 122;
+      ctx.fillStyle = "#FFFDF7";
+      ctx.fillRect(boxLeft, idBoxY, boxWidth, idBoxH);
+      ctx.lineWidth = 4;
+      ctx.strokeStyle = "#2A2246";
+      ctx.strokeRect(boxLeft, idBoxY, boxWidth, idBoxH);
+
+      const { grade, classNum, number, name, signatureDataUrl } = state.student;
+      const recipientText = `${grade}학년 ${classNum}반 ${number}번   이름: ${name}`;
+      ctx.fillStyle = "#2A2246";
+      ctx.textAlign = "left";
+      ctx.textBaseline = "middle";
+      ctx.font = '800 33px "Noto Sans KR", "Apple SD Gothic Neo", sans-serif';
+      ctx.fillText(recipientText, boxLeft + 34, idBoxY + idBoxH / 2);
+
+      // 서명 라벨 + 서명 밑줄 + 이미지
+      const signLineRight = boxLeft + boxWidth - 34;
+      const signLineLeft = signLineRight - 220;
+      ctx.textAlign = "right";
+      ctx.font = '800 28px "Noto Sans KR", "Apple SD Gothic Neo", sans-serif';
+      ctx.fillText("서명", signLineLeft - 18, idBoxY + idBoxH / 2);
+
+      ctx.beginPath();
+      ctx.moveTo(signLineLeft, idBoxY + idBoxH - 22);
+      ctx.lineTo(signLineRight, idBoxY + idBoxH - 22);
+      ctx.lineWidth = 3;
+      ctx.strokeStyle = "#2A2246";
+      ctx.stroke();
+
+      if (signatureDataUrl) {
+        const sigImg = await new Promise((resolve) => {
+          const s = new Image();
+          s.onload = () => resolve(s);
+          s.onerror = () => resolve(null);
+          s.src = signatureDataUrl;
+        });
+        if (sigImg) {
+          const maxW = 200;
+          const maxH = 84;
+          const ratio = Math.min(maxW / sigImg.width, maxH / sigImg.height);
+          const drawW = sigImg.width * ratio;
+          const drawH = sigImg.height * ratio;
+          const drawX = signLineLeft + (220 - drawW) / 2;
+          const drawY = idBoxY + (idBoxH - 18 - drawH) / 2 + 4;
+          ctx.drawImage(sigImg, drawX, drawY, drawW, drawH);
+        }
+      }
+
+      // 하단 학교명
+      ctx.textAlign = "center";
+      ctx.textBaseline = "alphabetic";
+      ctx.fillStyle = "#534A75";
+      ctx.font = '700 29px "Jua", "Noto Sans KR", "Apple SD Gothic Neo", sans-serif';
+      ctx.fillText(APP_CONFIG.schoolName, W / 2, footerTopY + 266);
+
+      return canvas;
+    }
+
+    async function downloadCertificatePng() {
+      const fileName = `${APP_CONFIG.schoolName}_${APP_CONFIG.pledgeTitle}_인증서_${state.student.name || "학생"}.png`;
+      try {
+        const canvas = await renderCertificateCanvas(true);
+        const dataUrl = canvas.toDataURL("image/png");
+        triggerPngDownload(dataUrl, fileName);
+      } catch (err) {
+        // 로컬 file:// 환경 등에서 이미지 캔버스 보안 제한 시 안전 폴백으로 내보내기
+        const safeCanvas = await renderCertificateCanvas(false);
+        const dataUrl = safeCanvas.toDataURL("image/png");
+        triggerPngDownload(dataUrl, fileName);
+      }
+    }
+
+    function triggerPngDownload(dataUrl, fileName) {
+      const link = document.createElement("a");
+      link.download = fileName;
+      link.href = dataUrl;
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    /* =========================================================================
+     *  화면 렌더링 및 이벤트 바인딩
+     * ========================================================================= */
+    function stopComicMedia() {
+      if (window.__comicTimer) {
+        clearTimeout(window.__comicTimer);
+        window.__comicTimer = null;
+      }
+      if (window.__comicSafetyTimer) {
+        clearTimeout(window.__comicSafetyTimer);
+        window.__comicSafetyTimer = null;
+      }
+      if (window.__comicAudio) {
+        try {
+          window.__comicAudio.pause();
+          window.__comicAudio.currentTime = 0;
+        } catch (_) {}
+        window.__comicAudio = null;
+      }
+      window.__comicActiveCutKey = null;
+    }
+
+    function syncComicReadTimer(forceRestart = false) {
+      if (state.screen !== "valueStep") {
+        stopComicMedia();
+        return;
+      }
+      const value = getValueById(state.activeValueId);
+      const steps = getStepsForValue(value);
+      if (steps[state.activeStepIndex] !== "comic" || !value.comic) {
+        stopComicMedia();
+        return;
+      }
+
+      const cState = state.comicProgress[value.id];
+      const panels = value.comic.panels;
+      const total = panels.length;
+      if (!cState) return;
+      const idx = cState.currentCut;
+      if (idx >= total) {
+        stopComicMedia();
+        return;
+      }
+
+      const cutKey = `${value.id}:${idx}:${state.comicMuted ? 'muted' : 'sound'}`;
+      if (!forceRestart && window.__comicActiveCutKey === cutKey) {
+        return;
+      }
+
+      stopComicMedia();
+      window.__comicActiveCutKey = cutKey;
+
+      const advanceComicCut = () => {
+        if (state.screen !== "valueStep" || state.activeValueId !== value.id) return;
+        const currSteps = getStepsForValue(getValueById(value.id));
+        if (currSteps[state.activeStepIndex] !== "comic") return;
+        if (cState.currentCut !== idx) return;
+
+        cState.readCuts[idx] = true;
+        cState.waitLeft = 0;
+        const nextIdx = idx + 1;
+        cState.maxUnlockedCut = Math.max(cState.maxUnlockedCut, nextIdx);
+        cState.currentCut = nextIdx;
+        if (nextIdx >= total) {
+          cState.completed = true;
+        }
+        window.__comicActiveCutKey = null;
+        render();
+      };
+
+      const panel = panels[idx];
+      const alreadyRead = Boolean(cState.readCuts[idx]);
+
+      if (!state.comicMuted && panel && panel.audio) {
+        const audio = new Audio(panel.audio);
+        window.__comicAudio = audio;
+        let settled = false;
+
+        const finishCutAfterAudio = () => {
+          if (settled) return;
+          settled = true;
+          if (window.__comicSafetyTimer) {
+            clearTimeout(window.__comicSafetyTimer);
+            window.__comicSafetyTimer = null;
+          }
+          if (!alreadyRead) {
+            window.__comicTimer = setTimeout(advanceComicCut, 650);
+          }
+        };
+
+        audio.addEventListener("ended", finishCutAfterAudio);
+        audio.addEventListener("error", () => {
+          if (settled) return;
+          settled = true;
+          if (!alreadyRead) {
+            window.__comicTimer = setTimeout(advanceComicCut, 4000);
+          }
+        });
+        audio.addEventListener("loadedmetadata", () => {
+          if (settled || alreadyRead || window.__comicAudio !== audio) return;
+          const fallbackMs = Math.max(4500, Math.ceil((audio.duration || 7) + 2.5) * 1000);
+          if (window.__comicSafetyTimer) clearTimeout(window.__comicSafetyTimer);
+          window.__comicSafetyTimer = setTimeout(finishCutAfterAudio, fallbackMs);
+        });
+
+        const playPromise = audio.play();
+        if (playPromise && typeof playPromise.catch === "function") {
+          playPromise.catch(() => {
+            if (settled || window.__comicAudio !== audio) return;
+            if (!alreadyRead) {
+              settled = true;
+              window.__comicTimer = setTimeout(advanceComicCut, 4500);
+            }
+          });
+        }
+        if (!alreadyRead) {
+          window.__comicSafetyTimer = setTimeout(finishCutAfterAudio, 10000);
+        }
+      } else if (!alreadyRead) {
+        window.__comicTimer = setTimeout(advanceComicCut, 4000);
+      }
+    }
+
+    function render(options = {}) {
+      const app = document.getElementById("app");
+      if (!app) return;
+
+      let html = "";
+      switch (state.screen) {
+        case "start":
+          html = renderStartScreen();
+          break;
+        case "roadmap":
+          html = renderRoadmapScreen();
+          break;
+        case "valueStep":
+          html = renderValueStepScreen();
+          break;
+        case "reward":
+          html = renderRewardScreen();
+          break;
+        case "certForm":
+          html = renderCertFormScreen();
+          break;
+        case "certView":
+          html = renderCertViewScreen();
+          break;
+        default:
+          html = renderStartScreen();
+      }
+
+      app.innerHTML = html;
+
+      if (state.screen === "valueStep") {
+        const banner = app.querySelector(".value-mission-banner[data-target-pct]");
+        if (banner) {
+          const target = banner.dataset.targetPct;
+          const badgeWrap = banner.querySelector(".gauge-badge-wrap");
+          requestAnimationFrame(() => {
+            requestAnimationFrame(() => {
+              banner.style.setProperty("--gauge-pct", `${target}%`);
+              if (badgeWrap) badgeWrap.style.setProperty("--gauge-pct", `${target}%`);
+              state.prevGaugePct = Number(target);
+            });
+          });
+        }
+        syncComicReadTimer(Boolean(options.restartComicAudio));
+      } else {
+        state.prevGaugePct = undefined;
+        stopComicMedia();
+      }
+
+      if (state.screen === "certForm") {
+        initSignaturePad();
+        bindFormInputs();
+      }
+    }
+
+    function bindFormInputs() {
+      const gradeEl = document.getElementById("input-grade");
+      const classEl = document.getElementById("input-class");
+      const numEl = document.getElementById("input-number");
+      const nameEl = document.getElementById("input-name");
+
+      if (gradeEl) gradeEl.addEventListener("input", (e) => { state.student.grade = e.target.value; });
+      if (classEl) classEl.addEventListener("input", (e) => { state.student.classNum = e.target.value; });
+      if (numEl) numEl.addEventListener("input", (e) => { state.student.number = e.target.value; });
+      if (nameEl) nameEl.addEventListener("input", (e) => { state.student.name = e.target.value; });
+    }
+
+    document.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-action]");
+      if (!btn || btn.disabled) return;
+
+      const action = btn.dataset.action;
+
+      if (action === "go-roadmap") {
+        if (window.__autoClaimTimer) clearTimeout(window.__autoClaimTimer);
+        stopComicMedia();
+        state.screen = "roadmap";
+        state.formError = "";
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (action === "open-value") {
+        if (window.__autoClaimTimer) clearTimeout(window.__autoClaimTimer);
+        stopComicMedia();
+        const valueId = btn.dataset.valueId;
+        state.activeValueId = valueId;
+        state.activeStepIndex = 0;
+        state.prevGaugePct = undefined;
+        state.quizHint[valueId] = null;
+        if (state.comicProgress[valueId]) {
+          state.comicProgress[valueId].currentCut = 0;
+          state.comicProgress[valueId].waitLeft = 0;
+        }
+        state.screen = "valueStep";
+        render({ restartComicAudio: true });
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (action === "comic-next") {
+        const valueId = btn.dataset.valueId;
+        const value = getValueById(valueId);
+        const cState = state.comicProgress[valueId];
+        if (!value.comic || !cState) return;
+        const idx = cState.currentCut;
+        if (idx >= value.comic.panels.length || !cState.readCuts[idx]) return;
+        stopComicMedia();
+        cState.currentCut = idx + 1;
+        cState.maxUnlockedCut = Math.max(cState.maxUnlockedCut, cState.currentCut);
+        cState.waitLeft = 0;
+        render({ restartComicAudio: true });
+      } else if (action === "comic-prev") {
+        const valueId = btn.dataset.valueId;
+        const cState = state.comicProgress[valueId];
+        if (!cState) return;
+        if (cState.currentCut > 0) {
+          stopComicMedia();
+          cState.currentCut -= 1;
+          cState.waitLeft = 0;
+          render({ restartComicAudio: true });
+        }
+      } else if (action === "comic-replay") {
+        const valueId = btn.dataset.valueId;
+        const cState = state.comicProgress[valueId];
+        if (!cState) return;
+        stopComicMedia();
+        cState.currentCut = 0;
+        cState.waitLeft = 0;
+        render({ restartComicAudio: true });
+      } else if (action === "comic-toggle-mute") {
+        state.comicMuted = !state.comicMuted;
+        if (state.comicMuted) {
+          stopComicMedia();
+          render();
+        } else {
+          render({ restartComicAudio: true });
+        }
+      } else if (action === "comic-play-voice") {
+        state.comicMuted = false;
+        render({ restartComicAudio: true });
+      } else if (action === "prev-value-step") {
+        if (window.__autoClaimTimer) clearTimeout(window.__autoClaimTimer);
+        stopComicMedia();
+        if (state.activeStepIndex > 0) {
+          state.activeStepIndex -= 1;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      } else if (action === "next-value-step") {
+        const value = getValueById(state.activeValueId);
+        const steps = getStepsForValue(value);
+        const currentStepKey = steps[state.activeStepIndex];
+
+        if (currentStepKey === "comic" && !isComicCompleted(value.id)) {
+          return;
+        }
+        if (currentStepKey === "pledge" && !areAllPromisesChecked(value.id)) {
+          return;
+        }
+        if (currentStepKey === "quiz" && !isQuizSolved(value.id)) {
+          return;
+        }
+
+        if (state.activeStepIndex < steps.length - 1) {
+          state.activeStepIndex += 1;
+          render();
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        } else {
+          // 모든 단계(만화 + 미션 + 약속)를 마쳤을 때만 배지 지급
+          if (canEarnBadge(value)) {
+            state.earnedBadges[value.id] = true;
+            state.lastEarnedValueId = value.id;
+            state.screen = "reward";
+            render();
+            triggerConfetti();
+            window.scrollTo({ top: 0, behavior: "smooth" });
+          }
+        }
+      } else if (action === "toggle-promise") {
+        const valueId = btn.dataset.valueId;
+        const idx = Number(btn.dataset.promiseIdx);
+        if (state.checkedPromises[valueId]) {
+          const wasEarned = Boolean(state.earnedBadges[valueId]);
+          state.checkedPromises[valueId][idx] = !state.checkedPromises[valueId][idx];
+          render();
+
+          // 세 번째 약속까지 모두 누르면 자동으로 다음 단계(상황 미션 또는 배지 수령)로 전환
+          if (!wasEarned && areAllPromisesChecked(valueId)) {
+            const value = getValueById(valueId);
+            const steps = getStepsForValue(value);
+            if (window.__autoClaimTimer) {
+              clearTimeout(window.__autoClaimTimer);
+            }
+            window.__autoClaimTimer = setTimeout(() => {
+              if (state.screen === "valueStep" && state.activeValueId === valueId && areAllPromisesChecked(valueId)) {
+                if (state.activeStepIndex < steps.length - 1) {
+                  state.activeStepIndex += 1;
+                  render();
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                } else if (canEarnBadge(value)) {
+                  state.earnedBadges[valueId] = true;
+                  state.lastEarnedValueId = valueId;
+                  state.screen = "reward";
+                  render();
+                  triggerConfetti();
+                  window.scrollTo({ top: 0, behavior: "smooth" });
+                }
+              }
+            }, 520);
+          }
+        }
+      } else if (action === "quiz-pick") {
+        const valueId = btn.dataset.valueId;
+        const part = btn.dataset.part;
+        const optId = btn.dataset.optId;
+        const value = getValueById(valueId);
+        const quiz = value.quiz;
+        const q = state.quizProgress[valueId];
+        if (!quiz || !q) return;
+
+        const wasSolved = isQuizSolved(valueId);
+        const wasEarned = Boolean(state.earnedBadges[valueId]);
+        let selectedOpt = null;
+        let wrongKey = `${part}:${optId}`;
+
+        if (quiz.type === "agency") {
+          if (part === "part1") {
+            selectedOpt = quiz.part1Options.find((o) => o.id === optId);
+            wrongKey = `p1:${optId}`;
+            if (selectedOpt && selectedOpt.correct && !q.part1Picked.includes(optId)) {
+              q.part1Picked.push(optId);
+            }
+          } else if (part === "part2") {
+            selectedOpt = quiz.part2Options.find((o) => o.id === optId);
+            wrongKey = `p2:${optId}`;
+            if (selectedOpt && selectedOpt.correct) {
+              q.part2Solved = true;
+            }
+          }
+        } else if (quiz.type === "purposefulness") {
+          selectedOpt = quiz.items.find((o) => o.id === optId);
+          wrongKey = `bag:${optId}`;
+          if (selectedOpt && selectedOpt.correct && !q.bag.includes(optId)) {
+            q.bag.push(optId);
+          }
+        } else if (quiz.type === "inclusivity") {
+          if (part === "part1") {
+            selectedOpt = quiz.part1Options.find((o) => o.id === optId);
+            wrongKey = `p1:${optId}`;
+            if (selectedOpt && selectedOpt.correct) q.part1Solved = true;
+          } else if (part === "part2") {
+            selectedOpt = quiz.part2Options.find((o) => o.id === optId);
+            wrongKey = `p2:${optId}`;
+            if (selectedOpt && selectedOpt.correct) q.part2Solved = true;
+          }
+        } else if (quiz.type === "safety") {
+          const threat = quiz.threats.find((t) => t.id === part);
+          selectedOpt = threat ? threat.options.find((o) => o.id === optId) : null;
+          if (selectedOpt && selectedOpt.correct && !q.solvedIds.includes(part)) {
+            q.solvedIds.push(part);
+          }
+        } else if (quiz.type === "transparency") {
+          if (part === "part1") {
+            selectedOpt = quiz.part1Options.find((o) => o.id === optId);
+            wrongKey = `p1:${optId}`;
+            if (selectedOpt && selectedOpt.correct) q.part1Solved = true;
+          } else {
+            const para = quiz.paragraphs.find((p) => p.id === part);
+            selectedOpt = para ? para.options.find((o) => o.id === optId) : null;
+            if (selectedOpt && selectedOpt.correct) q.tags[part] = optId;
+          }
+        }
+
+        if (selectedOpt && !selectedOpt.correct) {
+          state.quizHint[valueId] = { msg: selectedOpt.hint || "조금 더 생각해 볼까요? 다시 골라 보세요!", wrongKey };
+        } else {
+          state.quizHint[valueId] = { msg: "", wrongKey: "" };
+        }
+
+        render();
+
+        // 미션 마지막 정답을 맞히면 잠시 성공 표시를 보여준 뒤 다음 단계(약속 다짐 또는 배지 수령)로 전환
+        if (!wasSolved && isQuizSolved(valueId)) {
+          const steps = getStepsForValue(value);
+          if (window.__autoClaimTimer) {
+            clearTimeout(window.__autoClaimTimer);
+          }
+          window.__autoClaimTimer = setTimeout(() => {
+            if (state.screen === "valueStep" && state.activeValueId === valueId && isQuizSolved(valueId)) {
+              if (state.activeStepIndex < steps.length - 1) {
+                state.activeStepIndex += 1;
+                render();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              } else if (!wasEarned && canEarnBadge(value)) {
+                state.earnedBadges[valueId] = true;
+                state.lastEarnedValueId = valueId;
+                state.screen = "reward";
+                render();
+                triggerConfetti();
+                window.scrollTo({ top: 0, behavior: "smooth" });
+              }
+            }
+          }, 900);
+        }
+      } else if (action === "open-cert-form") {
+        if (!areAllBadgesEarned()) return;
+        state.formError = "";
+        state.screen = "certForm";
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (action === "clear-signature") {
+        state.student.signatureDataUrl = "";
+        sigPadHasStroke = false;
+        render();
+      } else if (action === "submit-cert-form") {
+        const g = state.student.grade.trim();
+        const c = state.student.classNum.trim();
+        const n = state.student.number.trim();
+        const nm = state.student.name.trim();
+
+        if (!g || !c || !n || !nm) {
+          state.formError = "학년, 반, 번호, 이름을 모두 입력해 주세요.";
+          render();
+          return;
+        }
+        if (!sigPadHasStroke || !state.student.signatureDataUrl) {
+          state.formError = "서명란에 직접 손글씨 서명을 해 주세요.";
+          render();
+          return;
+        }
+
+        state.formError = "";
+        state.screen = "certView";
+        render();
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else if (action === "download-cert-png") {
+        downloadCertificatePng();
+      }
+    });
+
+    // 첫 화면 실행
+    render();
+  </script>
+</body>
+</html>

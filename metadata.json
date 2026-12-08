@@ -1,0 +1,6 @@
+{
+  "name": "서울원광초등학교 AI·에듀테크 활용 약속",
+  "description": "서울원광초등학교 학생들을 위한 5대 핵심 가치 기반 AI·에듀테크 활용 약속 탐험 로드맵 및 인증서 발급 화면",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
